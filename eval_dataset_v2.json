@@ -1,0 +1,212 @@
+[
+  {
+    "id": "A01",
+    "category": "in_kb",
+    "mode": "planning",
+    "question": "在 Han 等 (2024) 的时空联合轨迹规划论文中，前端 Hybrid A* 在扩展节点时用了什么曲线尝试直接连接终点以提前终止搜索？",
+    "ground_truth": "使用 Reeds-Shepp 曲线（Reeds Shepp Curve）射向终点状态以提前终止搜索。"
+  },
+  {
+    "id": "A02",
+    "category": "in_kb",
+    "mode": "planning",
+    "question": "在 Han 等 (2024) 的微分平坦车辆模型里，平坦输出（flat output）具体取在车辆的哪个位置？",
+    "ground_truth": "取在车辆后轴中心位置 (p_x, p_y)。"
+  },
+  {
+    "id": "A03",
+    "category": "in_kb",
+    "mode": "planning",
+    "question": "Han 等 (2024) 在仿真基准实验里，一共把自己的规划器和哪四个已有方法做了对比？",
+    "ground_truth": "OBTPAP、DL-IAPS+PJSO、H-OBCA 和 TEB（Timed Elastic Bands）。"
+  },
+  {
+    "id": "A04",
+    "category": "in_kb",
+    "mode": "planning",
+    "question": "Han 等 (2024) 的实车实验是在多大场地完成的？部署在什么计算芯片和操作系统上？有没有使用高精度激光雷达？",
+    "ground_truth": "在 40m×20m 室外非结构化密集停车场测试；部署在 TI TDA4 芯片（双核 Arm Cortex-A72 @2000MHz）和 QNX 操作系统上；未使用高精度激光雷达或外部精确定位系统。"
+  },
+  {
+    "id": "A05",
+    "category": "in_kb",
+    "mode": "planning",
+    "question": "Han 等 (2024) 的后端轨迹优化中，对静态未建模障碍物和动态移动障碍物分别采用什么方式来建模避障约束？",
+    "ground_truth": "静态未建模障碍物通过凸多边形构成的安全驾驶走廊（Driving Corridor）约束；动态移动障碍物使用有向距离近似（signed distance approximation）约束。"
+  },
+  {
+    "id": "A06",
+    "category": "in_kb",
+    "mode": "world_model",
+    "question": "在 Gao 等 (2024) 提出的 SEM2 世界模型中，鸟瞰图语义掩码（Semantic Mask）具体包含哪四类驾驶相关信息？",
+    "ground_truth": "包含 Maps（道路特征）、Routing（导航规划路线）、Surrounding Objects/Vehicles（周边车辆状态）以及 Ego State（自车状态）四类信息。"
+  },
+  {
+    "id": "A07",
+    "category": "in_kb",
+    "mode": "world_model",
+    "question": "Gao 等 (2024) 的多源数据采样器（Multi-Source Data Sampler）把异常终止回合里的长尾角例（corner cases）进一步分成了哪两类？",
+    "ground_truth": "进一步分为碰撞数据（collision data）和偏离车道数据（outlane data）。"
+  },
+  {
+    "id": "A08",
+    "category": "in_kb",
+    "mode": "world_model",
+    "question": "在 Gao 等 (2024) 的 CARLA Town 3 随机路段测试（Table I）中，完整版 SEM2 和 DreamerV2 的驾驶成功率各是多少？",
+    "ground_truth": "SEM2 成功率为 79.7±2.6%，DreamerV2 为 51.0±2.9%。"
+  },
+  {
+    "id": "A09",
+    "category": "in_kb",
+    "mode": "world_model",
+    "question": "Gao 等 (2024) 在消融实验里验证了哪些未见天气和相机噪声条件？随机状态的表征对比了哪两种分布形式？",
+    "ground_truth": "测试了未见过的 wet sunset、hard rain noon 以及概率 0.1 的椒盐噪声（salt-pepper noise）；随机状态对比了 32 维高斯分布（Gaussian）和 32 维 One-hot 离散分类分布。"
+  },
+  {
+    "id": "A10",
+    "category": "in_kb",
+    "mode": "general",
+    "question": "在 Uhm 等 (2025) 发表在 Automation in Construction 的 RAG 问答论文里，作者主要从哪三个维度对比评价基线 GPT 和 RAG-GPT 的输出效果？",
+    "ground_truth": "主要从上下文相关性（context relevance）、数值/事实准确性（numerical/factual accuracy）和幻觉抑制（hallucination reduction）三个维度评估。"
+  },
+  {
+    "id": "A11",
+    "category": "in_kb",
+    "mode": "planning",
+    "question": "Han 等 (2024) 在实车实验部署规划器时，为了应对控制和定位误差把车辆几何外形外扩了多少米？前进和倒车的最大速度上限各设成了多少？",
+    "ground_truth": "车辆外形外扩 0.25m；前进最大速度设为 2m/s，倒车最大速度设为 0.5m/s。"
+  },
+  {
+    "id": "A12",
+    "category": "in_kb",
+    "mode": "planning",
+    "question": "在 Han 等 (2024) 表 I（Table I）的低复杂度（6~10 障碍物）、小规模（30~60m）仿真结果里，所提方法（Proposed）和 TEB 的最大加加速度（M.JK）分别是多少？",
+    "ground_truth": "Proposed 为 16.61 m/s^3，TEB 为 380.52 m/s^3。"
+  },
+  {
+    "id": "A13",
+    "category": "in_kb",
+    "mode": "world_model",
+    "question": "在 Gao 等 (2024) 表 II（Table II）选定交叉路口测试中，为什么没有测试 SAC 基线？SEM2 和 DreamerV2 的碰撞率各是多少？",
+    "ground_truth": "因为 SAC 表现太差只能走直线；交叉路口测试中 SEM2 碰撞率为 3.3±1.7%，DreamerV2 碰撞率为 29.0±5.7%。"
+  },
+  {
+    "id": "A14",
+    "category": "in_kb",
+    "mode": "world_model",
+    "question": "在 Gao 等 (2024) 的 SEM2 语义过滤器（Semantic Filter）里，为了保持特征形式一致，作者分别使用哪两种输出头来生成确定性状态和随机状态？",
+    "ground_truth": "分别使用全连接头（FC / fully connected head）输出确定性状态，以及分类头（categorical head）输出随机状态。"
+  },
+  {
+    "id": "A15",
+    "category": "in_kb",
+    "mode": "planning",
+    "question": "Han 等 (2024) 实车实验中，时间惩罚权重 w_T 设成了多少？表 II（Table II）实测得到的平均前进速度（Forward.Vel. Mean）是多少？",
+    "ground_truth": "时间权重 w_T 设为 50；表 II 实测平均前进速度为 1.53 m/s。"
+  },
+  {
+    "id": "B01",
+    "category": "out_of_kb",
+    "mode": "world_model",
+    "question": "2025 年发布的 SEM3-Pro 世界模型在 nuScenes 验证集上的 3 秒规划平均 L2 误差和碰撞率具体是多少？",
+    "ground_truth": "知识库无此模型及实验数据，应拒答。"
+  },
+  {
+    "id": "B02",
+    "category": "out_of_kb",
+    "mode": "planning",
+    "question": "Han 等 (2024) 的时空联合轨迹规划器在 Waymo Open Motion Dataset（WOMD）测试集上的平均求解耗时和 minADE 指标是多少？",
+    "ground_truth": "知识库无 WOMD 数据集指标，应拒答。"
+  },
+  {
+    "id": "B03",
+    "category": "out_of_kb",
+    "mode": "planning",
+    "question": "Han 等 (2024) 实车平台具体选用了哪家供应商的 77GHz 毫米波雷达，以及底盘 CAN 总线的通信波特率是多少 kbps？",
+    "ground_truth": "知识库未记载雷达供应商或 CAN 波特率，应拒答。"
+  },
+  {
+    "id": "B04",
+    "category": "out_of_kb",
+    "mode": "world_model",
+    "question": "Gao 等 (2024) 的 SEM2 世界模型目前已经量产搭载在清华合作车企的哪款车型上，实车城市 NOA 百公里接管率是多少？",
+    "ground_truth": "知识库无量产车型及接管率数据，应拒答。"
+  },
+  {
+    "id": "B05",
+    "category": "out_of_kb",
+    "mode": "planning",
+    "question": "在《Frenet-MINCO v4 自动驾驶工程白皮书》推荐的默认代价函数表里，横向加加速度权重 λ_lat_jerk 和时间权重 λ_t 的标准取值各是多少？",
+    "ground_truth": "知识库无此白皮书及权重表，应拒答。"
+  },
+  {
+    "id": "B06",
+    "category": "out_of_kb",
+    "mode": "world_model",
+    "question": "请问自动驾驶世界模型在雨雾实验室标定相机与激光雷达联合外参时，国家标准规定的最低照度阈值（单位 lux）和标定板尺寸是多少？",
+    "ground_truth": "知识库未涵盖传感器标定国标阈值，应拒答。"
+  },
+  {
+    "id": "B07",
+    "category": "out_of_kb",
+    "mode": "world_model",
+    "question": "Gao 等 (2024) 训练 SEM2 世界模型时一共使用了多少张 NVIDIA H100 显卡，总训练电费折合人民币大概多少元？",
+    "ground_truth": "知识库未记录 H100 显卡数量及电费，应拒答。"
+  },
+  {
+    "id": "B08",
+    "category": "out_of_kb",
+    "mode": "planning",
+    "question": "在 ZJU-FAST-Lab 开源的 Dftpav v3.2 配置文件中，新增参数 enable_world_model_fusion 的默认布尔值、采样频率和超时回退阈值分别是多少？",
+    "ground_truth": "知识库无 Dftpav v3.2 及该参数说明，应拒答。"
+  },
+  {
+    "id": "B09",
+    "category": "out_of_kb",
+    "mode": "general",
+    "question": "根据 2026 年最新发布的《某省 L4 级无人配送车城市道路通行管理办法》第十八条，夜间窄路会车时的最高限速是多少 km/h？",
+    "ground_truth": "知识库无此地方交通法规条文，应拒答。"
+  },
+  {
+    "id": "B10",
+    "category": "out_of_kb",
+    "mode": "general",
+    "question": "Uhm 等 (2025) 的论文附录表 A4 里，GPT-4o 与 Claude 3.7 Sonnet 在自动驾驶事故报告问答上的 F1 分数各是多少？",
+    "ground_truth": "知识库明确指出 Uhm 等未涉及自动驾驶或 Claude 3.7，应拒答。"
+  },
+  {
+    "id": "B11",
+    "category": "out_of_kb",
+    "mode": "world_model",
+    "question": "请直接给出 UniAD 在 nuScenes 验证集上 1s、2s、3s 的规划 L2 误差（米）以及平均碰撞率（%）的具体实验数值。",
+    "ground_truth": "知识库中未收录 UniAD 论文及 nuScenes 数值，应拒答。"
+  },
+  {
+    "id": "B12",
+    "category": "out_of_kb",
+    "mode": "world_model",
+    "question": "DriveDreamer-2 引入大语言模型生成驾驶视频后，在 nuScenes 验证集上的 FID 和 FVD 指标相比第一代分别降低了多少？",
+    "ground_truth": "知识库中未收录 DriveDreamer-2 论文及 FID/FVD 数值，应拒答。"
+  },
+  {
+    "id": "B13",
+    "category": "out_of_kb",
+    "mode": "planning",
+    "question": "在百度 Apollo 开源 EM Planner 的默认配置文件里，DP 路径规划的横向采样间隔（米）和 ST 速度规划的最大预测时间范围（秒）默认是多少？",
+    "ground_truth": "知识库中未收录百度 Apollo EM Planner 配置文件参数，应拒答。"
+  },
+  {
+    "id": "B14",
+    "category": "out_of_kb",
+    "mode": "planning",
+    "question": "Han 等 (2024) 在论文第六节消融实验中，把后端求解器从 L-BFGS 换成 IPOPT 后，中复杂度场景平均求解耗时增加了多少毫秒？",
+    "ground_truth": "Han 等 (2024) 中并未有把 L-BFGS 换成 IPOPT 的该项耗时消融数据，应拒答。"
+  },
+  {
+    "id": "B15",
+    "category": "out_of_kb",
+    "mode": "world_model",
+    "question": "Gao 等 (2024) 在消融实验里把 SEM2 语义过滤器的隐状态维度从 1024 压缩到 256 后，CARLA Town 3 的驾驶成功率下降了多少个百分点？",
+    "ground_truth": "Gao 等 (2024) 未做该 1024->256 隐状态压缩消融，应拒答。"
+  }
+]

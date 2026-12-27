@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Secrets & local env
+.env
+.env.local
+*.key
+
+# Runtime exports & temp files
+cli_session_export.json
+cli_session_export.md
+_tmp_*/
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

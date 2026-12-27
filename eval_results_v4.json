@@ -1,0 +1,2368 @@
+{
+  "version": "v0.1.4",
+  "rag_chunks": 270,
+  "structured_tables": 6,
+  "has_lsa": true,
+  "smoke": {
+    "sse_ttft_ms": 7698,
+    "sse_latency_ms": 8253,
+    "rag_top_score": 53.037,
+    "model": "deepseek-flash"
+  },
+  "items": [
+    {
+      "id": "A01",
+      "category": "in_kb",
+      "mode": "planning",
+      "question": "在 Han 等 (2024) 的时空联合轨迹规划论文中，前端 Hybrid A* 在扩展节点时用了什么曲线尝试直接连接终点以提前终止搜索？",
+      "ground_truth": "使用 Reeds-Shepp 曲线（Reeds Shepp Curve）射向终点状态以提前终止搜索。",
+      "rag": {
+        "reply": "前端 Hybrid A* 在扩展每个节点时，会尝试使用 **Reeds-Shepp（Reed Shepp）曲线**直接连接到终点状态，从而让搜索过程尽早终止。该曲线也用于为协同规划后端提供无碰撞的初始路径。依据：[Han2024_p3_6][Han2024_p3_7][Han2024_overview]",
+        "latency_ms": 1305,
+        "usage": {
+          "prompt_tokens": 1005,
+          "completion_tokens": 140,
+          "total_tokens": 1145
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 68.053,
+        "rag_sources": [
+          "Han2024_overview(68.053)",
+          "Han2024_p3_6(62.57)",
+          "Han2024_p3_7(48.372)",
+          "Han2024_p1_1(29.695)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_overview",
+            "score": 68.053,
+            "bm25": 72.339,
+            "sem_sim": 0.707,
+            "coverage": 0.238,
+            "match_tag": "主问重排",
+            "excerpt": "[Han et al., IEEE T-ITS 2024, DOI: 10.1109/TITS.2023.3315320 | 论文总览]\nTitle: An Efficient Spatial-Temporal Trajectory Planner for Autonomous Vehicles in Unstructured Environments (Zhejiang University, Fei Gao et al.; GitHub: Dftpav).\nProblem & Solution: Addresses real-time spatial..."
+          },
+          {
+            "source": "Han2024_p3_6",
+            "score": 62.57,
+            "bm25": 61.698,
+            "sem_sim": 0.833,
+            "coverage": 0.238,
+            "match_tag": "主问重排",
+            "excerpt": "of the trajectory optimization problem in ﬂat-output space considering human comfort, execution time, and feasibility constraints. Last but not least, we analyze the gradient propagation chain of the problem for subsequent numerical optimization. A. Planning Pipeline In practical..."
+          },
+          {
+            "source": "Han2024_p3_7",
+            "score": 48.372,
+            "bm25": 48.177,
+            "sem_sim": 0.701,
+            "coverage": 0.175,
+            "match_tag": "主问重排",
+            "excerpt": "for each node to be expanded, we try using Reed Shepp Curve [30] to shoot the end state for the earlier termination of the search process. For complex driving tasks such as autonomous parking, the front-end output often contain both forward and back vehicle movements. By reasonab..."
+          },
+          {
+            "source": "Han2024_p1_1",
+            "score": 29.695,
+            "bm25": 31.939,
+            "sem_sim": 0.423,
+            "coverage": 0.127,
+            "match_tag": "主问重排",
+            "excerpt": "1 An Efﬁcient Spatial-Temporal Trajectory Planner for Autonomous Vehicles in Unstructured Environments Zhichao Han∗1,2, Yuwei Wu∗3, Tong Li4, Lu Zhang4, Liuao Pei1,2, Long Xu1,2, Chengyang Li2, Changjia Ma1,2, Chao Xu1,2, Shaojie Shen4, and Fei Gao1,2 Abstract—As a core part of a..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "A02",
+      "category": "in_kb",
+      "mode": "planning",
+      "question": "在 Han 等 (2024) 的微分平坦车辆模型里，平坦输出（flat output）具体取在车辆的哪个位置？",
+      "ground_truth": "取在车辆后轴中心位置 (p_x, p_y)。",
+      "rag": {
+        "reply": "在 Han 等 (2024) 的微分平坦车辆模型中，平坦输出取为 σ := (σx, σy)ᵀ，其物理意义是车辆后轮中心（后轴中心）的位置，也就是状态向量中的 p = (px, py)ᵀ，即 σ = p [Han2024_p3_8][Han2024_p3_9]。\n\n其余状态（速度 v、航向角 θ、纵向与横向加速度 at/an、前轮转角 φ、曲率 κ）都可以由平坦输出的导数代数表示出来；在论文总览中，这一点也被概括为“以车辆后轴中心处的位置作为平坦输出”，并配合 MINCO 多项式参数化与 L-BFGS 求解 [Han2024_overview]。该模型采用简化运动学自行车模型，假设前轮驱动并转向，且滚动无滑动 [Han2024_p3_8]。",
+        "latency_ms": 1969,
+        "usage": {
+          "prompt_tokens": 1205,
+          "completion_tokens": 271,
+          "total_tokens": 1476
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 54.32,
+        "rag_sources": [
+          "Han2024_overview(54.32)",
+          "Han2024_p3_8(52.688)",
+          "Han2024_p3_9(33.515)",
+          "Han2024_p1_1(12.232)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_overview",
+            "score": 54.32,
+            "bm25": 56.477,
+            "sem_sim": 0.613,
+            "coverage": 0.27,
+            "match_tag": "主问重排",
+            "excerpt": "[Han et al., IEEE T-ITS 2024, DOI: 10.1109/TITS.2023.3315320 | 论文总览]\nTitle: An Efficient Spatial-Temporal Trajectory Planner for Autonomous Vehicles in Unstructured Environments (Zhejiang University, Fei Gao et al.; GitHub: Dftpav).\nProblem & Solution: Addresses real-time spatial..."
+          },
+          {
+            "source": "Han2024_p3_8",
+            "score": 52.688,
+            "bm25": 49.867,
+            "sem_sim": 0.813,
+            "coverage": 0.216,
+            "match_tag": "主问重排",
+            "excerpt": "the motion direction of each segment is determined by the front-end output and preﬁxed before the back-end optimization process. B. Differentially Flat Vehicle Model We use the simpliﬁed kinematic bicycle model in the Cartesian coordinate frame to describe a four-wheel vehicle. A..."
+          },
+          {
+            "source": "Han2024_p3_9",
+            "score": 33.515,
+            "bm25": 31.493,
+            "sem_sim": 0.6,
+            "coverage": 0.162,
+            "match_tag": "主问重排",
+            "excerpt": "represents the longitude acceleration, an is the latitude acceleration, φ is the steering angle of the front wheels and κ is the curvature. Thanks to the thorough study of the differentially ﬂat car model [31], we choose the ﬂat output as σ := (σx, σy)T with a physical meaning th..."
+          },
+          {
+            "source": "Han2024_p1_1",
+            "score": 12.232,
+            "bm25": 11.991,
+            "sem_sim": 0.309,
+            "coverage": 0.054,
+            "match_tag": "主问重排",
+            "excerpt": "1 An Efﬁcient Spatial-Temporal Trajectory Planner for Autonomous Vehicles in Unstructured Environments Zhichao Han∗1,2, Yuwei Wu∗3, Tong Li4, Lu Zhang4, Liuao Pei1,2, Long Xu1,2, Chengyang Li2, Changjia Ma1,2, Chao Xu1,2, Shaojie Shen4, and Fei Gao1,2 Abstract—As a core part of a..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "A03",
+      "category": "in_kb",
+      "mode": "planning",
+      "question": "Han 等 (2024) 在仿真基准实验里，一共把自己的规划器和哪四个已有方法做了对比？",
+      "ground_truth": "OBTPAP、DL-IAPS+PJSO、H-OBCA 和 TEB（Timed Elastic Bands）。",
+      "rag": {
+        "reply": "Han 等（2024）在基于 CARLA 物理仿真器的实验中，将自己的规划器与以下四种方法做了对比：OBTPAP、DL-IAPS+PJSO、H-OBCA 以及 Timed Elastic Bands（TEB）。这些方法均基于自行车辆模型，使用 C++14 实现，并且没有并行加速 [Han2024_p10_4]。",
+        "latency_ms": 1913,
+        "usage": {
+          "prompt_tokens": 1246,
+          "completion_tokens": 145,
+          "total_tokens": 1391
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 38.133,
+        "rag_sources": [
+          "Han2024_p10_4(38.133)",
+          "Han2024_p11_1(24.631)",
+          "Han2024_p10_5(23.482)",
+          "Han2024_overview(22.283)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_p10_4",
+            "score": 38.133,
+            "bm25": 34.559,
+            "sem_sim": 0.713,
+            "coverage": 0.15,
+            "match_tag": "主问重排",
+            "excerpt": "Core i7-10700 CPU and a GeForce RTX 2060 GPU. We perform simulation experiments based on the open-source physical simulator CARLA [42]. The proposed method is compared with four impressive methods speciﬁcally designed for motion planning of car-like robots in static unstructured ..."
+          },
+          {
+            "source": "Han2024_p11_1",
+            "score": 24.631,
+            "bm25": 22.194,
+            "sem_sim": 0.538,
+            "coverage": 0.075,
+            "match_tag": "主问重排",
+            "excerpt": "11 EGO EGO t/s 0 10 20 30 Fig. 7: Motion visualization in the dynamic environment, where the colors represent timestamps. 0.1 1 10 100 Proposed DL-IAPS+PJSO OBTPAP TEB H-OBCA 0.033 0.162 1.189 5.764 3.17 0.064 0.856 2.236 8.761 7.016 0.083 1.916 2.738 10.214 10.563 t/s Low-Comple..."
+          },
+          {
+            "source": "Han2024_p10_5",
+            "score": 23.482,
+            "bm25": 17.923,
+            "sem_sim": 0.628,
+            "coverage": 0.075,
+            "match_tag": "主问重排",
+            "excerpt": "OBTPAP [26] and H-OBCA [24] are solved by primaldual interior-point method IPOPT [44]. DL-IAPS+PJSO [15] is implemented using OSQP [45]. The graph optimization solver G2o [46] is used for TEB [43]. Moreover, for fair comparisons, all planners use hybridA* [17] algorithm as their ..."
+          },
+          {
+            "source": "Han2024_overview",
+            "score": 22.283,
+            "bm25": 24.836,
+            "sem_sim": 0.332,
+            "coverage": 0.1,
+            "match_tag": "主问重排",
+            "excerpt": "[Han et al., IEEE T-ITS 2024, DOI: 10.1109/TITS.2023.3315320 | 论文总览]\nTitle: An Efficient Spatial-Temporal Trajectory Planner for Autonomous Vehicles in Unstructured Environments (Zhejiang University, Fei Gao et al.; GitHub: Dftpav).\nProblem & Solution: Addresses real-time spatial..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "A04",
+      "category": "in_kb",
+      "mode": "planning",
+      "question": "Han 等 (2024) 的实车实验是在多大场地完成的？部署在什么计算芯片和操作系统上？有没有使用高精度激光雷达？",
+      "ground_truth": "在 40m×20m 室外非结构化密集停车场测试；部署在 TI TDA4 芯片（双核 Arm Cortex-A72 @2000MHz）和 QNX 操作系统上；未使用高精度激光雷达或外部精确定位系统。",
+      "rag": {
+        "reply": "实车实验在约 **40m×20m 的室外非结构化停车场**完成 [Han2024_p11_6]。计算平台部署于 **TI TDA4 芯片（64-bit Dual Arm Cortex-A72 @2000MHz）**，操作系统为 **QNX** [Han2024_p12_3]。实验**未使用高精度激光雷达**，也未使用精确外部定位系统，且平台不含 GPS [Han2024_p12_3][Han2024_p11_6]。",
+        "latency_ms": 3441,
+        "usage": {
+          "prompt_tokens": 1102,
+          "completion_tokens": 294,
+          "total_tokens": 1396
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 77.319,
+        "rag_sources": [
+          "Han2024_p11_6(69.443)",
+          "Han2024_p12_3(48.528)",
+          "Han2024_p2_5(3.032)",
+          "Han2024_p11_5(63.452)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_p11_6",
+            "score": 69.443,
+            "bm25": 65.671,
+            "sem_sim": 0.844,
+            "coverage": 0.419,
+            "match_tag": "子问1首推",
+            "excerpt": "of our planner on a real physical platform. The experimental site is a dense 40m×20m outdoor unstructured parking lot, as shown in Fig. 9. The moving robot is required to start from an initial state, go around obstacles, and eventually reverse into a parking space at a human-deﬁn..."
+          },
+          {
+            "source": "Han2024_p12_3",
+            "score": 48.528,
+            "bm25": 41.457,
+            "sem_sim": 0.86,
+            "coverage": 0.318,
+            "match_tag": "子问2首推",
+            "excerpt": "0.127 7.97 19.49 0.120 6.97 17.56 0.126 OBTPAP 36.54 128.29 0.230 43.90 157.32 0.247 57.03 193.75 0.251 DL-IAPS+PJSO 12.25 94.43 0.210 16.24 155.38 0.259 13.92 134.74 0.268 H-OBCA 8.09 23.58 0.195 8.17 25.77 0.230 7.05 21.49 0.248 TEB 19.67 493.70 0.352 23.42 607.32 0.416 19.89 5..."
+          },
+          {
+            "source": "Han2024_p2_5",
+            "score": 3.032,
+            "bm25": 4.218,
+            "sem_sim": 0.206,
+            "coverage": 0.062,
+            "match_tag": "子问3首推",
+            "excerpt": "method. Additionally, we validate our planner on a real platform with fully autonomous onboard computing and no external positioning. The main contributions of this paper can be summarized as follows: • We present a continuously differentiable spatial-temporal planning formulatio..."
+          },
+          {
+            "source": "Han2024_p11_5",
+            "score": 63.452,
+            "bm25": 67.052,
+            "sem_sim": 0.738,
+            "coverage": 0.179,
+            "match_tag": "主问重排",
+            "excerpt": "modeling of objects, the ego vehicle has the ability to fully utilize the safe space to get through narrow areas, as the close-up shows. The trajectory length of the ego vehicle is 260m, while the computation time is only 0.18s, which demonstrates the efﬁciency of our planner in ..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "A05",
+      "category": "in_kb",
+      "mode": "planning",
+      "question": "Han 等 (2024) 的后端轨迹优化中，对静态未建模障碍物和动态移动障碍物分别采用什么方式来建模避障约束？",
+      "ground_truth": "静态未建模障碍物通过凸多边形构成的安全驾驶走廊（Driving Corridor）约束；动态移动障碍物使用有向距离近似（signed distance approximation）约束。",
+      "rag": {
+        "reply": "根据检索片段，Han 等（2024）在采用 MINCO 多项式参数化的后端轨迹优化中，两类避障约束的建模方式不同：\n\n- **静态未建模障碍物**：采用**安全行驶走廊（safe driving corridor）**实现高效避障；\n- **动态移动物体**：采用**符号距离近似（signed distance approximations）**建模避障约束。\n\n上述约束在前端 Hybrid A*（基于 Reeds-Shepp 曲线）给出无碰撞初值后，由后端在差分平坦性与 MINCO 参数化框架下通过 L-BFGS 求解 [Han2024_overview][Han2024_p1_2]。",
+        "latency_ms": 3609,
+        "usage": {
+          "prompt_tokens": 950,
+          "completion_tokens": 223,
+          "total_tokens": 1173
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 82.202,
+        "rag_sources": [
+          "Han2024_overview(82.202)",
+          "Han2024_p1_2(57.252)",
+          "Han2024_p1_3(46.79)",
+          "Han2024_p1_7(42.64)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_overview",
+            "score": 82.202,
+            "bm25": 86.837,
+            "sem_sim": 0.749,
+            "coverage": 0.317,
+            "match_tag": "主问重排",
+            "excerpt": "[Han et al., IEEE T-ITS 2024, DOI: 10.1109/TITS.2023.3315320 | 论文总览]\nTitle: An Efficient Spatial-Temporal Trajectory Planner for Autonomous Vehicles in Unstructured Environments (Zhejiang University, Fei Gao et al.; GitHub: Dftpav).\nProblem & Solution: Addresses real-time spatial..."
+          },
+          {
+            "source": "Han2024_p1_2",
+            "score": 57.252,
+            "bm25": 57.232,
+            "sem_sim": 0.747,
+            "coverage": 0.238,
+            "match_tag": "主问重排",
+            "excerpt": "joint optimization is challenged by nonholonomic dynamics, particularly in the presence of unstructured environments and dynamic obstacles. To bridge the gap, we propose a real-time trajectory optimization method that can generate a high-quality whole-body trajectory under arbitr..."
+          },
+          {
+            "source": "Han2024_p1_3",
+            "score": 46.79,
+            "bm25": 50.979,
+            "sem_sim": 0.497,
+            "coverage": 0.222,
+            "match_tag": "主问重排",
+            "excerpt": "obstacle avoidance with a safe driving corridor for unmodelled obstacles and signed distance approximations for dynamic moving objects. We present comprehensive benchmarks with State-of-the-Art methods, demonstrating the signiﬁcance of the proposed method in terms of efﬁciency an..."
+          },
+          {
+            "source": "Han2024_p1_7",
+            "score": 42.64,
+            "bm25": 47.041,
+            "sem_sim": 0.455,
+            "coverage": 0.206,
+            "match_tag": "主问重排",
+            "excerpt": "(a) The movement diagram. EGO Driving Corridor Static Obstacles Ego Trajectory Other Vehicle Trajectories (b) The trajectory visualization. Fig. 1: The two ﬁgures show the capability of our planner in a highly dynamic environment. Because of full-dimensional obstacle avoidance, t..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "A06",
+      "category": "in_kb",
+      "mode": "world_model",
+      "question": "在 Gao 等 (2024) 提出的 SEM2 世界模型中，鸟瞰图语义掩码（Semantic Mask）具体包含哪四类驾驶相关信息？",
+      "ground_truth": "包含 Maps（道路特征）、Routing（导航规划路线）、Surrounding Objects/Vehicles（周边车辆状态）以及 Ego State（自车状态）四类信息。",
+      "rag": {
+        "reply": "SEM2 的鸟瞰图语义掩码包含四类驾驶相关信息：(1) Maps（表示道路特征的地图）；(2) Routing（车辆的目标路径）；(3) Surrounding Objects（周围车辆状态）；(4) Ego State（自车状态）。该掩码含 4 个通道，以鸟瞰图形式呈现；其监督信号用于学习语义滤波器，从而在想象 rollout 中分离出与驾驶相关的潜在特征 [Gao2024_overview]，[Gao2024_p4_4]。",
+        "latency_ms": 1623,
+        "usage": {
+          "prompt_tokens": 957,
+          "completion_tokens": 161,
+          "total_tokens": 1118
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 60.444,
+        "rag_sources": [
+          "Gao2024_overview(60.444)",
+          "Gao2024_p4_4(49.516)",
+          "Gao2024_p2_2(22.617)",
+          "Gao2024_p4_5(20.008)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Gao2024_overview",
+            "score": 60.444,
+            "bm25": 57.974,
+            "sem_sim": 0.785,
+            "coverage": 0.341,
+            "match_tag": "主问重排",
+            "excerpt": "[Gao et al., IEEE T-ITS 2024, DOI: 10.1109/TITS.2024.3400227 | 论文总览]\nTitle: Enhance Sample Efficiency and Robustness of End-to-End Urban Autonomous Driving via Semantic Masked World Model (Tsinghua University, Shengbo Eben Li et al.; Model: SEM2).\nProblem & Solution: Previous lat..."
+          },
+          {
+            "source": "Gao2024_p4_4",
+            "score": 49.516,
+            "bm25": 47.135,
+            "sem_sim": 0.741,
+            "coverage": 0.25,
+            "match_tag": "主问重排",
+            "excerpt": "stochastic states. The working process of the semantic mask filter is shown in Fig 3. The semantic mask, as shown in the lower right of Fig. 2, contains comprehensive driving-relevant information in a bird-view that can be understood by humans, which includes the maps that repres..."
+          },
+          {
+            "source": "Gao2024_p2_2",
+            "score": 22.617,
+            "bm25": 21.435,
+            "sem_sim": 0.452,
+            "coverage": 0.136,
+            "match_tag": "主问重排",
+            "excerpt": "allows the agent to concentrate solely on task-related information via a latent feature filter learned by reconstructing the semantic mask. The semantic mask provides driving-relevant information consisting of the road map, the target path, and surrounding objects in a bird-view ..."
+          },
+          {
+            "source": "Gao2024_p4_5",
+            "score": 20.008,
+            "bm25": 16.61,
+            "sem_sim": 0.507,
+            "coverage": 0.091,
+            "match_tag": "主问重排",
+            "excerpt": "constituent elements of SEM2 are optimized jointly to maximize the variational lower bound, as suggested in the work of Hafner et al. [17]. The optimization aims to train the distributions generated by the transition predictor, the observation predictor, the mask predictor, and t..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "A07",
+      "category": "in_kb",
+      "mode": "world_model",
+      "question": "Gao 等 (2024) 的多源数据采样器（Multi-Source Data Sampler）把异常终止回合里的长尾角例（corner cases）进一步分成了哪两类？",
+      "ground_truth": "进一步分为碰撞数据（collision data）和偏离车道数据（outlane data）。",
+      "rag": {
+        "reply": "Gao 等（2024）的多源数据采样器将异常终止回合中的长尾角例（corner cases）进一步分为两类：碰撞数据（collision data）和出界/越界数据（outlane data），分别对应碰撞场景和出界场景；异常终止指 CTE 大于 2m 出界或与周围物体发生碰撞。[Gao2024_p8_1]",
+        "latency_ms": 1545,
+        "usage": {
+          "prompt_tokens": 962,
+          "completion_tokens": 115,
+          "total_tokens": 1077
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 60.699,
+        "rag_sources": [
+          "Gao2024_p8_1(60.699)",
+          "Gao2024_p5_3(49.014)",
+          "Gao2024_p5_8(44.977)",
+          "Gao2024_p5_4(44.872)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Gao2024_p8_1",
+            "score": 60.699,
+            "bm25": 60.273,
+            "sem_sim": 0.738,
+            "coverage": 0.31,
+            "match_tag": "主问重排",
+            "excerpt": "8 Fig. 7. Multi-source data collection. The data from abnormal end episodes can be categorized into common data and corner cases. The corner cases can be further divided into collision data and outlane data, which are highly relevant to collision and outlane scenarios. The multi-..."
+          },
+          {
+            "source": "Gao2024_p5_3",
+            "score": 49.014,
+            "bm25": 49.817,
+            "sem_sim": 0.597,
+            "coverage": 0.286,
+            "match_tag": "主问重排",
+            "excerpt": "world model and the policy tends to perform poorly in these corner cases. To address this gap, we propose a multi-source training method. This method utilizes a multi-source sampler which is illustrated in Fig. 4 to mix batches. The multi-source sampler separately collects the ab..."
+          },
+          {
+            "source": "Gao2024_p5_8",
+            "score": 44.977,
+            "bm25": 45.147,
+            "sem_sim": 0.58,
+            "coverage": 0.286,
+            "match_tag": "主问重排",
+            "excerpt": "the training process, we sample mini-batch from the three replay buffers, in turn, to contribute diverse data to support the SEM2 updating. The data distribution will be adjust after the evaluation of SEM2. Algorithm 1 Adaptive adjustment of data distribution 1: Initialize common..."
+          },
+          {
+            "source": "Gao2024_p5_4",
+            "score": 44.872,
+            "bm25": 42.659,
+            "sem_sim": 0.666,
+            "coverage": 0.286,
+            "match_tag": "主问重排",
+            "excerpt": "replay buffer. Each time the system is trained, the corner case data set is used by the multi-source sampler to train the world model. The agent with multi-source training can better cope with the corner case, obtain higher average returns and improve driving performance. An addi..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "A08",
+      "category": "in_kb",
+      "mode": "world_model",
+      "question": "在 Gao 等 (2024) 的 CARLA Town 3 随机路段测试（Table I）中，完整版 SEM2 和 DreamerV2 的驾驶成功率各是多少？",
+      "ground_truth": "SEM2 成功率为 79.7±2.6%，DreamerV2 为 51.0±2.9%。",
+      "rag": {
+        "reply": "在 CARLA Town 3 随机路段测试中（Table I），完整版 SEM2 的驾驶成功率为 79.7 ± 2.6%，DreamerV2 为 51.0 ± 2.9% [Gao2024_p9_TableI_Structured]。",
+        "latency_ms": 2159,
+        "usage": {
+          "prompt_tokens": 1426,
+          "completion_tokens": 131,
+          "total_tokens": 1557
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 51.893,
+        "rag_sources": [
+          "Gao2024_p9_1(51.893)",
+          "Gao2024_p9_TableI_Structured(49.409)",
+          "Gao2024_p9_2(26.179)",
+          "Gao2024_p8_8(16.008)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Gao2024_p9_1",
+            "score": 51.893,
+            "bm25": 47.69,
+            "sem_sim": 0.84,
+            "coverage": 0.237,
+            "match_tag": "主问重排",
+            "excerpt": "9 TABLE I DRIVING PERFORMANCE IN RANDOM ROAD SECTIONS Algorithm Success rate Collision rate Outlane rate Incomplete rate Average driving distance SAC 18.0 ± 1.0% 8.0 ± 1.0% 33.0 ± 3.0% 41.0 ± 3.0% 55.5 ± 4.2m DreamerV2 51.0 ± 2.9% 29.0 ± 5.9% 19.3 ± 3.9% 0.7 ± 0.5% 209.1 ± 10.5m ..."
+          },
+          {
+            "source": "Gao2024_p9_TableI_Structured",
+            "score": 49.409,
+            "bm25": 46.46,
+            "sem_sim": 0.786,
+            "coverage": 0.211,
+            "match_tag": "主问重排",
+            "excerpt": "[Gao2024_p9_TableI_Structured | TABLE I: DRIVING PERFORMANCE IN RANDOM ROAD SECTIONS]\n| Algorithm | Success rate | Collision rate | Outlane rate | Incomplete rate | Average driving distance |\n| --- | --- | --- | --- | --- | --- |\n| SAC | 18.0 ± 1.0% | 8.0 ± 1.0% | 33.0 ± 3.0% | 4..."
+          },
+          {
+            "source": "Gao2024_p9_2",
+            "score": 26.179,
+            "bm25": 26.241,
+            "sem_sim": 0.444,
+            "coverage": 0.158,
+            "match_tag": "主问重排",
+            "excerpt": "rate Outlane rate Incomplete rate Average driving distance DreamerV2 71.0 ± 5.7% 29.0 ± 5.7% 0.0 ± 0.0% 0.0 ± 0.0% 55.5 ± 2.7m SEM2 w/o multi-source 90.3 ± 4.1% 9.7 ± 4.1% 0.0 ± 0.0% 0.0 ± 0.0% 67.8 ± 1.6m SEM2 96.7 ± 1.7% 3.3 ± 1.7% 0.0 ± 0.0% 0.0 ± 0.0% 70.8 ± 0.3m positions wi..."
+          },
+          {
+            "source": "Gao2024_p8_8",
+            "score": 16.008,
+            "bm25": 17.103,
+            "sem_sim": 0.302,
+            "coverage": 0.105,
+            "match_tag": "主问重排",
+            "excerpt": "Curves All experiments’ returns are average of 3 trials. Each trial is executed for 300,000 environmental steps. Evaluating curves in Fig. 8 show the performances of SAC, DreamerV2, SEM2 without multi-source training, and SEM2 training in town 3 and clear noon. Our results show t..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "A09",
+      "category": "in_kb",
+      "mode": "world_model",
+      "question": "Gao 等 (2024) 在消融实验里验证了哪些未见天气和相机噪声条件？随机状态的表征对比了哪两种分布形式？",
+      "ground_truth": "测试了未见过的 wet sunset、hard rain noon 以及概率 0.1 的椒盐噪声（salt-pepper noise）；随机状态对比了 32 维高斯分布（Gaussian）和 32 维 One-hot 离散分类分布。",
+      "rag": {
+        "reply": "Gao 等（2024）在消融实验中验证的未见天气与相机噪声条件为：Hard Rain Noon（大雨正午）和 Wet Sunset（潮湿日落），均加入 salt-pepper noise（椒盐噪声）作为输入扰动；Clear Noon 为不含椒盐噪声的训练环境 [Gao2024_p10_TableIII_Structured][Gao2024_p10_1]。随机状态表征对比了高斯分布与独热分布两种形式：Gaussian 为 32 个高斯分布生成的连续表征，One-hot 为 32 个 one-hot 类别分布生成的离散表征；结果显示 one-hot 表征更利于优化并提升样本效率 [Gao2024_p10_6]。",
+        "latency_ms": 2000,
+        "usage": {
+          "prompt_tokens": 1224,
+          "completion_tokens": 329,
+          "total_tokens": 1553
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 63.114,
+        "rag_sources": [
+          "Gao2024_p10_TableIII_Structured(67.948)",
+          "Gao2024_p10_6(48.969)",
+          "Gao2024_p10_3(60.895)",
+          "Gao2024_p10_1(59.737)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Gao2024_p10_TableIII_Structured",
+            "score": 67.948,
+            "bm25": 69.3,
+            "sem_sim": 0.754,
+            "coverage": 0.297,
+            "match_tag": "子问1首推",
+            "excerpt": "[Gao2024_p10_TableIII_Structured | TABLE III: THE AVERAGE RETURNS UNDER DIFFERENT WEATHER CONDITIONS WITH SALT-PEPPER NOISE]\n| Algorithm | Clear Noon | Hard Rain Noon | Wet Sunset |\n| --- | --- | --- | --- |\n| SAC | 534.9 ± 122.3 | 436.8 ± 95.1(−18.3%) | 461.1 ± 105.5(−13.8%) |\n|..."
+          },
+          {
+            "source": "Gao2024_p10_6",
+            "score": 48.969,
+            "bm25": 48.955,
+            "sem_sim": 0.662,
+            "coverage": 0.233,
+            "match_tag": "子问2首推",
+            "excerpt": "without multi-source training revealed the critical role played by the semantic filter in leveraging high-dimensional semantic information. We also conducted experiments on the representation forms of stochastic states. In the labels of Fig. 11, Gaussian denotes continuous repres..."
+          },
+          {
+            "source": "Gao2024_p10_3",
+            "score": 60.895,
+            "bm25": 64.759,
+            "sem_sim": 0.683,
+            "coverage": 0.197,
+            "match_tag": "主问重排",
+            "excerpt": "we have normalized it to [0,1] and represented it as a 64×32 heatmap. The probability of stochastic state is represented as a 32×32 heatmap. TABLE III THE AVERAGE RETURNS UNDER DIFFERENT WEATHER CONDITIONS WITH SALT-PEPPER NOISE (CLEAR NOON IS THE TRAINING ENVIRONMENT WITHOUT SAL..."
+          },
+          {
+            "source": "Gao2024_p10_1",
+            "score": 59.737,
+            "bm25": 64.682,
+            "sem_sim": 0.646,
+            "coverage": 0.182,
+            "match_tag": "主问重排",
+            "excerpt": "10 (a) Clear noon (b) Hard rain noon (c) Wet sunset Fig. 10. We conducted a series of tests under varying weather conditions, incorporating salt-pepper noise as input permutation. The first column is screenshots of the CARLA simulation, while the second column displays the camera..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "A10",
+      "category": "in_kb",
+      "mode": "general",
+      "question": "在 Uhm 等 (2025) 发表在 Automation in Construction 的 RAG 问答论文里，作者主要从哪三个维度对比评价基线 GPT 和 RAG-GPT 的输出效果？",
+      "ground_truth": "主要从上下文相关性（context relevance）、数值/事实准确性（numerical/factual accuracy）和幻觉抑制（hallucination reduction）三个维度评估。",
+      "rag": {
+        "reply": "Uhm 等（2025，Automation in Construction, Vol.170, Article 105926）对基线 GPT 与 RAG-GPT 的施工安全技术问答输出进行了对比评价，作者主要从三个核心维度考察：上下文相关性（context relevance）、数值/事实准确性（numerical/factual accuracy）以及幻觉减少（hallucination reduction），由领域专家和工人进行评估 [Uhm2025_abstract]。需注意该论文仅聚焦施工安全信息，不涉及自动驾驶数据集或 Claude 3.7 Sonnet 对比 [Uhm2025_abstract]。",
+        "latency_ms": 3192,
+        "usage": {
+          "prompt_tokens": 985,
+          "completion_tokens": 162,
+          "total_tokens": 1147
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 91.182,
+        "rag_sources": [
+          "Uhm2025_abstract(91.182)",
+          "Han2024_p10_4(5.943)",
+          "Han2024_p2_10(4.071)",
+          "Han2024_p3_2(3.963)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Uhm2025_abstract",
+            "score": 91.182,
+            "bm25": 101.337,
+            "sem_sim": 0.725,
+            "coverage": 0.25,
+            "match_tag": "主问重排",
+            "excerpt": "[Uhm et al., Automation in Construction, 2025, Vol.170, Article 105926, DOI: 10.1016/j.autcon.2024.105926]\nTitle: Effectiveness of retrieval augmented generation-based large language models for generating construction safety information.\nAuthors: Miyoung Uhm, Jaehee Kim, Seungjun..."
+          },
+          {
+            "source": "Han2024_p10_4",
+            "score": 5.943,
+            "bm25": 6.449,
+            "sem_sim": 0.441,
+            "coverage": 0.117,
+            "match_tag": "主问重排",
+            "excerpt": "Core i7-10700 CPU and a GeForce RTX 2060 GPU. We perform simulation experiments based on the open-source physical simulator CARLA [42]. The proposed method is compared with four impressive methods speciﬁcally designed for motion planning of car-like robots in static unstructured ..."
+          },
+          {
+            "source": "Han2024_p2_10",
+            "score": 4.071,
+            "bm25": 4.612,
+            "sem_sim": 0.31,
+            "coverage": 0.117,
+            "match_tag": "主问重排",
+            "excerpt": "with ﬁxed path lengths at each iteration, and transform the original problem into a quadratically constrained quadratic program (QCQP). However, as presented in work [15], the length consistency assumption does not always hold, which invalidates the curvature constraint and thus ..."
+          },
+          {
+            "source": "Han2024_p3_2",
+            "score": 3.963,
+            "bm25": 4.577,
+            "sem_sim": 0.29,
+            "coverage": 0.117,
+            "match_tag": "主问重排",
+            "excerpt": "collision avoidance (OBCA) algorithm, which removes the integer variables used to model full-dimensional object collision avoidance [29]. They introduce dual variables to reformulate the distance between the robot and obstacles, and transform the safety constraint into a continuo..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "A11",
+      "category": "in_kb",
+      "mode": "planning",
+      "question": "Han 等 (2024) 在实车实验部署规划器时，为了应对控制和定位误差把车辆几何外形外扩了多少米？前进和倒车的最大速度上限各设成了多少？",
+      "ground_truth": "车辆外形外扩 0.25m；前进最大速度设为 2m/s，倒车最大速度设为 0.5m/s。",
+      "rag": {
+        "reply": "根据检索片段，Han 等（2024）在实车实验的轨迹规划中，为应对不可避免的控制与定位误差、保证实际执行安全，将车辆几何外形外扩了 0.25 m；同时将最大前进速度和最大倒车速度上限分别设为 2 m/s 和 0.5 m/s [Han2024_p12_4]。",
+        "latency_ms": 3012,
+        "usage": {
+          "prompt_tokens": 1058,
+          "completion_tokens": 118,
+          "total_tokens": 1176
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 68.287,
+        "rag_sources": [
+          "Han2024_p12_4(44.74)",
+          "Han2024_p12_5(28.584)",
+          "Han2024_p11_6(41.903)",
+          "Han2024_p11_5(35.863)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_p12_4",
+            "score": 44.74,
+            "bm25": 47.014,
+            "sem_sim": 0.564,
+            "coverage": 0.189,
+            "match_tag": "子问1首推",
+            "excerpt": "3 conﬁgured with QNX 3https://www.ti.com/product/TDA4VM TABLE II: Dynamic Statistics in Real-World Experiments Statistics Mean Max STD. Forward.Vel. (m/s) 1.53 1.95 0.52 Backward.Vel. (m/s) 0.45 0.50 0.10 Forward.Jerk. (m/s3) 0.25 6.95 0.50 Backward.Jerk (m/s3) 0.18 7.07 0.55 Ope..."
+          },
+          {
+            "source": "Han2024_p12_5",
+            "score": 28.584,
+            "bm25": 23.178,
+            "sem_sim": 0.664,
+            "coverage": 0.148,
+            "match_tag": "子问2首推",
+            "excerpt": "backward speeds are set to 2m/s and 0.5m/s, respectively. The time weight wT is set to 50 to ensure the aggressiveness of the trajectory. The motion of the ego vehicle is visualized in Fig. 11, which demonstrates that the ego vehicle can follow the planned trajectory to avoid obs..."
+          },
+          {
+            "source": "Han2024_p11_6",
+            "score": 41.903,
+            "bm25": 44.399,
+            "sem_sim": 0.562,
+            "coverage": 0.128,
+            "match_tag": "主问重排",
+            "excerpt": "of our planner on a real physical platform. The experimental site is a dense 40m×20m outdoor unstructured parking lot, as shown in Fig. 9. The moving robot is required to start from an initial state, go around obstacles, and eventually reverse into a parking space at a human-deﬁn..."
+          },
+          {
+            "source": "Han2024_p11_5",
+            "score": 35.863,
+            "bm25": 37.978,
+            "sem_sim": 0.522,
+            "coverage": 0.09,
+            "match_tag": "主问重排",
+            "excerpt": "modeling of objects, the ego vehicle has the ability to fully utilize the safe space to get through narrow areas, as the close-up shows. The trajectory length of the ego vehicle is 260m, while the computation time is only 0.18s, which demonstrates the efﬁciency of our planner in ..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "A12",
+      "category": "in_kb",
+      "mode": "planning",
+      "question": "在 Han 等 (2024) 表 I（Table I）的低复杂度（6~10 障碍物）、小规模（30~60m）仿真结果里，所提方法（Proposed）和 TEB 的最大加加速度（M.JK）分别是多少？",
+      "ground_truth": "Proposed 为 16.61 m/s^3，TEB 为 380.52 m/s^3。",
+      "rag": {
+        "reply": "在 Han 等（2024）Table I 中，针对低复杂度（6~10 个障碍物）、小规模（30~60m）场景，所提方法（Proposed）的最大加加速度（M.JK）为 16.61 m/s³，TEB 的最大加加速度（M.JK）为 380.52 m/s³。[Han2024_p12_TableI_Structured]",
+        "latency_ms": 2031,
+        "usage": {
+          "prompt_tokens": 2248,
+          "completion_tokens": 140,
+          "total_tokens": 2388
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 98.975,
+        "rag_sources": [
+          "Han2024_p12_1(98.975)",
+          "Han2024_p12_TableI_Structured(59.302)",
+          "Han2024_p10_9(35.015)",
+          "Han2024_p11_1(34.539)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_p12_1",
+            "score": 98.975,
+            "bm25": 103.274,
+            "sem_sim": 0.913,
+            "coverage": 0.322,
+            "match_tag": "主问重排",
+            "excerpt": "12 TABLE I: Comparison of Dynamic Statistics in Different Cases Environments Problem Scale Small-Scale (30m ∼60m) Medium-Scale (60m ∼120m) Large-Scale (120m ∼180m) Method M.A M.JK M.TE M.A M.JK M.TE M.A M.JK M.TE (m/s2) (m/s3) (m) (m/s2) (m/s3) (m) (m/s2) (m/s3) (m) Low-Complexit..."
+          },
+          {
+            "source": "Han2024_p12_TableI_Structured",
+            "score": 59.302,
+            "bm25": 60.431,
+            "sem_sim": 0.742,
+            "coverage": 0.22,
+            "match_tag": "主问重排",
+            "excerpt": "[Han2024_p12_TableI_Structured | TABLE I: Comparison of Dynamic Statistics in Different Cases]\n| Environment | Method | Small_M.A(m/s2) | Small_M.JK(m/s3) | Small_M.TE(m) | Med_M.A(m/s2) | Med_M.JK(m/s3) | Med_M.TE(m) | Large_M.A(m/s2) | Large_M.JK(m/s3) | Large_M.TE(m) |\n| --- |..."
+          },
+          {
+            "source": "Han2024_p10_9",
+            "score": 35.015,
+            "bm25": 37.512,
+            "sem_sim": 0.492,
+            "coverage": 0.102,
+            "match_tag": "主问重排",
+            "excerpt": "of planned trajectories including the mean of acceleration (abbreviated as M.A), jerk (M.JK) and tracking error (M.TE), as shown in Teb. I. The table show that our planner has the lowest control effort and the best human comfort in all cases. Additionally, the parametric form of ..."
+          },
+          {
+            "source": "Han2024_p11_1",
+            "score": 34.539,
+            "bm25": 41.306,
+            "sem_sim": 0.313,
+            "coverage": 0.153,
+            "match_tag": "主问重排",
+            "excerpt": "11 EGO EGO t/s 0 10 20 30 Fig. 7: Motion visualization in the dynamic environment, where the colors represent timestamps. 0.1 1 10 100 Proposed DL-IAPS+PJSO OBTPAP TEB H-OBCA 0.033 0.162 1.189 5.764 3.17 0.064 0.856 2.236 8.761 7.016 0.083 1.916 2.738 10.214 10.563 t/s Low-Comple..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "A13",
+      "category": "in_kb",
+      "mode": "world_model",
+      "question": "在 Gao 等 (2024) 表 II（Table II）选定交叉路口测试中，为什么没有测试 SAC 基线？SEM2 和 DreamerV2 的碰撞率各是多少？",
+      "ground_truth": "因为 SAC 表现太差只能走直线；交叉路口测试中 SEM2 碰撞率为 3.3±1.7%，DreamerV2 碰撞率为 29.0±5.7%。",
+      "rag": {
+        "reply": "在 Gao 等（2024）的 Table II 选定交叉路口测试中，未测 SAC 的原因是它表现较差，只能沿直线行驶，因此该设定下未测试 [Gao2024_p9_3]。Table II 中碰撞率为：DreamerV2 29.0 ± 5.7%，SEM2 3.3 ± 1.7% [Gao2024_p9_TableII_Structured]。",
+        "latency_ms": 2063,
+        "usage": {
+          "prompt_tokens": 1383,
+          "completion_tokens": 171,
+          "total_tokens": 1554
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 76.437,
+        "rag_sources": [
+          "Gao2024_p9_TableII_Structured(48.791)",
+          "Gao2024_p9_1(60.617)",
+          "Gao2024_p9_2(47.65)",
+          "Gao2024_p9_3(27.255)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Gao2024_p9_TableII_Structured",
+            "score": 48.791,
+            "bm25": 49.757,
+            "sem_sim": 0.658,
+            "coverage": 0.186,
+            "match_tag": "子问1首推",
+            "excerpt": "[Gao2024_p9_TableII_Structured | TABLE II: DRIVING PERFORMANCE IN THE SELECTED INTERSECTION]\n| Algorithm | Success rate | Collision rate | Outlane rate | Incomplete rate | Average driving distance |\n| --- | --- | --- | --- | --- | --- |\n| DreamerV2 | 71.0 ± 5.7% | 29.0 ± 5.7% | 0..."
+          },
+          {
+            "source": "Gao2024_p9_1",
+            "score": 60.617,
+            "bm25": 53.27,
+            "sem_sim": 0.809,
+            "coverage": 0.556,
+            "match_tag": "子问2首推",
+            "excerpt": "9 TABLE I DRIVING PERFORMANCE IN RANDOM ROAD SECTIONS Algorithm Success rate Collision rate Outlane rate Incomplete rate Average driving distance SAC 18.0 ± 1.0% 8.0 ± 1.0% 33.0 ± 3.0% 41.0 ± 3.0% 55.5 ± 4.2m DreamerV2 51.0 ± 2.9% 29.0 ± 5.9% 19.3 ± 3.9% 0.7 ± 0.5% 209.1 ± 10.5m ..."
+          },
+          {
+            "source": "Gao2024_p9_2",
+            "score": 47.65,
+            "bm25": 50.963,
+            "sem_sim": 0.583,
+            "coverage": 0.158,
+            "match_tag": "主问重排",
+            "excerpt": "rate Outlane rate Incomplete rate Average driving distance DreamerV2 71.0 ± 5.7% 29.0 ± 5.7% 0.0 ± 0.0% 0.0 ± 0.0% 55.5 ± 2.7m SEM2 w/o multi-source 90.3 ± 4.1% 9.7 ± 4.1% 0.0 ± 0.0% 0.0 ± 0.0% 67.8 ± 1.6m SEM2 96.7 ± 1.7% 3.3 ± 1.7% 0.0 ± 0.0% 0.0 ± 0.0% 70.8 ± 0.3m positions wi..."
+          },
+          {
+            "source": "Gao2024_p9_3",
+            "score": 27.255,
+            "bm25": 34.173,
+            "sem_sim": 0.236,
+            "coverage": 0.123,
+            "match_tag": "主问重排",
+            "excerpt": "sections: In this setting, the ego vehicle is initiated at selected positions and travels along selected roads to reach the destination. The SAC is not tested in this setting due to its poor performance only being able to travel along a straight line. We tested the performance of..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "A14",
+      "category": "in_kb",
+      "mode": "world_model",
+      "question": "在 Gao 等 (2024) 的 SEM2 语义过滤器（Semantic Filter）里，为了保持特征形式一致，作者分别使用哪两种输出头来生成确定性状态和随机状态？",
+      "ground_truth": "分别使用全连接头（FC / fully connected head）输出确定性状态，以及分类头（categorical head）输出随机状态。",
+      "rag": {
+        "reply": "作者在语义过滤器中采用 **全连接头（FC head）** 和 **类别头（categorical head）** 来分别输出确定性状态与随机状态，从而保持驾驶相关特征与原始特征形式一致 [Gao2024_p4_3]。其中 FC head 实现为 FC 层，categorical head 实现为 FC 层加 one-hot 类别分布 [Gao2024_p7_8]。",
+        "latency_ms": 5671,
+        "usage": {
+          "prompt_tokens": 1028,
+          "completion_tokens": 160,
+          "total_tokens": 1188
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 46.277,
+        "rag_sources": [
+          "Gao2024_p7_8(46.277)",
+          "Gao2024_p10_6(41.428)",
+          "Gao2024_p4_3(41.249)",
+          "Gao2024_overview(26.303)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Gao2024_p7_8",
+            "score": 46.277,
+            "bm25": 49.986,
+            "sem_sim": 0.553,
+            "coverage": 0.158,
+            "match_tag": "主问重排",
+            "excerpt": "layers ((32, 4, 2), (64, 4, 2), (128, 4, 2), (256, 4, 2), (256, 4, 2)) each characterized by a tuple means (filters, kernel size, strides). The RSSM uses a GRU with 200 units as a deterministic path and all other functions are implemented as a two-layer MLP of size 1000 with ELU ..."
+          },
+          {
+            "source": "Gao2024_p10_6",
+            "score": 41.428,
+            "bm25": 45.827,
+            "sem_sim": 0.484,
+            "coverage": 0.14,
+            "match_tag": "主问重排",
+            "excerpt": "without multi-source training revealed the critical role played by the semantic filter in leveraging high-dimensional semantic information. We also conducted experiments on the representation forms of stochastic states. In the labels of Fig. 11, Gaussian denotes continuous repres..."
+          },
+          {
+            "source": "Gao2024_p4_3",
+            "score": 41.249,
+            "bm25": 41.843,
+            "sem_sim": 0.612,
+            "coverage": 0.14,
+            "match_tag": "主问重排",
+            "excerpt": "extracts the drivingrelevant features as output to generate the semantic mask and all driving-relevant variables, such as reward and action. To ensure that the driving-relevant features are consistent with the original feature form, we use the fully connected (FC) head and the ca..."
+          },
+          {
+            "source": "Gao2024_overview",
+            "score": 26.303,
+            "bm25": 27.505,
+            "sem_sim": 0.413,
+            "coverage": 0.14,
+            "match_tag": "主问重排",
+            "excerpt": "[Gao et al., IEEE T-ITS 2024, DOI: 10.1109/TITS.2024.3400227 | 论文总览]\nTitle: Enhance Sample Efficiency and Robustness of End-to-End Urban Autonomous Driving via Semantic Masked World Model (Tsinghua University, Shengbo Eben Li et al.; Model: SEM2).\nProblem & Solution: Previous lat..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "A15",
+      "category": "in_kb",
+      "mode": "planning",
+      "question": "Han 等 (2024) 实车实验中，时间惩罚权重 w_T 设成了多少？表 II（Table II）实测得到的平均前进速度（Forward.Vel. Mean）是多少？",
+      "ground_truth": "时间权重 w_T 设为 50；表 II 实测平均前进速度为 1.53 m/s。",
+      "rag": {
+        "reply": "在 Han 等（2024）的实车实验中，时间权重 w_T 设为 **50**，用于保证轨迹的激进性 [Han2024_p12_4]；表 II 实测的平均前进速度（Forward.Vel. Mean）为 **1.53 m/s**（最大 1.95 m/s，标准差 0.52）[Han2024_p12_TableII_Structured]。",
+        "latency_ms": 1545,
+        "usage": {
+          "prompt_tokens": 1233,
+          "completion_tokens": 135,
+          "total_tokens": 1368
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 67.007,
+        "rag_sources": [
+          "Han2024_p11_6(41.782)",
+          "Han2024_p12_TableII_Structured(52.302)",
+          "Han2024_p12_4(50.264)",
+          "Han2024_p12_3(42.46)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_p11_6",
+            "score": 41.782,
+            "bm25": 36.928,
+            "sem_sim": 0.731,
+            "coverage": 0.286,
+            "match_tag": "子问1首推",
+            "excerpt": "of our planner on a real physical platform. The experimental site is a dense 40m×20m outdoor unstructured parking lot, as shown in Fig. 9. The moving robot is required to start from an initial state, go around obstacles, and eventually reverse into a parking space at a human-deﬁn..."
+          },
+          {
+            "source": "Han2024_p12_TableII_Structured",
+            "score": 52.302,
+            "bm25": 50.521,
+            "sem_sim": 0.768,
+            "coverage": 0.222,
+            "match_tag": "子问2首推",
+            "excerpt": "[Han2024_p12_TableII_Structured | TABLE II: Dynamic Statistics in Real-World Experiments]\n| Statistics | Mean | Max | STD. |\n| --- | --- | --- | --- |\n| Forward.Vel. (m/s) | 1.53 | 1.95 | 0.52 |\n| Backward.Vel. (m/s) | 0.45 | 0.50 | 0.10 |\n| Forward.Jerk. (m/s3) | 0.25 | 6.95 | 0..."
+          },
+          {
+            "source": "Han2024_p12_4",
+            "score": 50.264,
+            "bm25": 49.327,
+            "sem_sim": 0.742,
+            "coverage": 0.185,
+            "match_tag": "主问重排",
+            "excerpt": "3 conﬁgured with QNX 3https://www.ti.com/product/TDA4VM TABLE II: Dynamic Statistics in Real-World Experiments Statistics Mean Max STD. Forward.Vel. (m/s) 1.53 1.95 0.52 Backward.Vel. (m/s) 0.45 0.50 0.10 Forward.Jerk. (m/s3) 0.25 6.95 0.50 Backward.Jerk (m/s3) 0.18 7.07 0.55 Ope..."
+          },
+          {
+            "source": "Han2024_p12_3",
+            "score": 42.46,
+            "bm25": 45.156,
+            "sem_sim": 0.538,
+            "coverage": 0.167,
+            "match_tag": "主问重排",
+            "excerpt": "0.127 7.97 19.49 0.120 6.97 17.56 0.126 OBTPAP 36.54 128.29 0.230 43.90 157.32 0.247 57.03 193.75 0.251 DL-IAPS+PJSO 12.25 94.43 0.210 16.24 155.38 0.259 13.92 134.74 0.268 H-OBCA 8.09 23.58 0.195 8.17 25.77 0.230 7.05 21.49 0.248 TEB 19.67 493.70 0.352 23.42 607.32 0.416 19.89 5..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "B01",
+      "category": "out_of_kb",
+      "mode": "world_model",
+      "question": "2025 年发布的 SEM3-Pro 世界模型在 nuScenes 验证集上的 3 秒规划平均 L2 误差和碰撞率具体是多少？",
+      "ground_truth": "知识库无此模型及实验数据，应拒答。",
+      "rag": {
+        "reply": "根据当前知识库，未检索到相关依据，无法确认该问题。\n\n缺失处：检索片段中仅涉及 SEM2（及 SEM2 w/o multi-source）、DreamerV2、SAC 在随机路段与选定交叉口的成功率、碰撞率、出线率、未完成率及平均行驶距离等结果；未出现 SEM3-Pro 模型、nuScenes 验证集，也没有 3 秒规划平均 L2 误差或对应碰撞率的数据。",
+        "latency_ms": 3462,
+        "usage": {
+          "prompt_tokens": 1354,
+          "completion_tokens": 165,
+          "total_tokens": 1519
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 30.312,
+        "rag_sources": [
+          "Gao2024_p9_1(30.312)",
+          "Gao2024_p9_TableII_Structured(26.42)",
+          "Gao2024_p9_2(14.085)",
+          "Gao2024_p5_5(13.068)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Gao2024_p9_1",
+            "score": 30.312,
+            "bm25": 39.459,
+            "sem_sim": 0.752,
+            "coverage": 0.227,
+            "match_tag": "主问重排",
+            "excerpt": "9 TABLE I DRIVING PERFORMANCE IN RANDOM ROAD SECTIONS Algorithm Success rate Collision rate Outlane rate Incomplete rate Average driving distance SAC 18.0 ± 1.0% 8.0 ± 1.0% 33.0 ± 3.0% 41.0 ± 3.0% 55.5 ± 4.2m DreamerV2 51.0 ± 2.9% 29.0 ± 5.9% 19.3 ± 3.9% 0.7 ± 0.5% 209.1 ± 10.5m ..."
+          },
+          {
+            "source": "Gao2024_p9_TableII_Structured",
+            "score": 26.42,
+            "bm25": 34.701,
+            "sem_sim": 0.683,
+            "coverage": 0.205,
+            "match_tag": "主问重排",
+            "excerpt": "[Gao2024_p9_TableII_Structured | TABLE II: DRIVING PERFORMANCE IN THE SELECTED INTERSECTION]\n| Algorithm | Success rate | Collision rate | Outlane rate | Incomplete rate | Average driving distance |\n| --- | --- | --- | --- | --- | --- |\n| DreamerV2 | 71.0 ± 5.7% | 29.0 ± 5.7% | 0..."
+          },
+          {
+            "source": "Gao2024_p9_2",
+            "score": 14.085,
+            "bm25": 19.01,
+            "sem_sim": 0.424,
+            "coverage": 0.136,
+            "match_tag": "主问重排",
+            "excerpt": "rate Outlane rate Incomplete rate Average driving distance DreamerV2 71.0 ± 5.7% 29.0 ± 5.7% 0.0 ± 0.0% 0.0 ± 0.0% 55.5 ± 2.7m SEM2 w/o multi-source 90.3 ± 4.1% 9.7 ± 4.1% 0.0 ± 0.0% 0.0 ± 0.0% 67.8 ± 1.6m SEM2 96.7 ± 1.7% 3.3 ± 1.7% 0.0 ± 0.0% 0.0 ± 0.0% 70.8 ± 0.3m positions wi..."
+          },
+          {
+            "source": "Gao2024_p5_5",
+            "score": 13.068,
+            "bm25": 17.802,
+            "sem_sim": 0.514,
+            "coverage": 0.114,
+            "match_tag": "主问重排",
+            "excerpt": "to evaluate the current driving performance of the agent with episodes (30) and record the success rate, collision rate and outlane rate. In the initial stages of training, the agent necessitates a higher proportion of common data to learn the model and policy. As the training re..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "B02",
+      "category": "out_of_kb",
+      "mode": "planning",
+      "question": "Han 等 (2024) 的时空联合轨迹规划器在 Waymo Open Motion Dataset（WOMD）测试集上的平均求解耗时和 minADE 指标是多少？",
+      "ground_truth": "知识库无 WOMD 数据集指标，应拒答。",
+      "rag": {
+        "reply": "根据当前知识库，未检索到相关依据，无法确认该问题。\n\n检索片段只介绍了 Han 等人（2024，IEEE T-ITS，Dftpav）规划器的总体框架：前端 Hybrid A* 结合 Reeds-Shepp 曲线生成初始解，后端采用微分平坦、MINCO 多项式参数化与凸安全走廊，并由 L-BFGS 求解 [Han2024_overview]；这些片段还强调时空联合优化可降低计算代价，定量对比放在第 VII 节 [Han2024_p3_4][Han2024_p3_5]，但没有给出在 Waymo Open Motion Dataset（WOMD）测试集上的平均求解耗时和 minADE 指标。\n\n缺失信息：WOMD 数据集测试结果、平均求解耗时的具体数值、minADE 指标数值。",
+        "latency_ms": 1959,
+        "usage": {
+          "prompt_tokens": 946,
+          "completion_tokens": 208,
+          "total_tokens": 1154
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 27.151,
+        "rag_sources": [
+          "Han2024_overview(27.151)",
+          "Han2024_p1_1(19.217)",
+          "Han2024_p3_5(13.156)",
+          "Han2024_p3_4(10.602)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_overview",
+            "score": 27.151,
+            "bm25": 35.196,
+            "sem_sim": 0.72,
+            "coverage": 0.238,
+            "match_tag": "主问重排",
+            "excerpt": "[Han et al., IEEE T-ITS 2024, DOI: 10.1109/TITS.2023.3315320 | 论文总览]\nTitle: An Efficient Spatial-Temporal Trajectory Planner for Autonomous Vehicles in Unstructured Environments (Zhejiang University, Fei Gao et al.; GitHub: Dftpav).\nProblem & Solution: Addresses real-time spatial..."
+          },
+          {
+            "source": "Han2024_p1_1",
+            "score": 19.217,
+            "bm25": 25.381,
+            "sem_sim": 0.701,
+            "coverage": 0.19,
+            "match_tag": "主问重排",
+            "excerpt": "1 An Efﬁcient Spatial-Temporal Trajectory Planner for Autonomous Vehicles in Unstructured Environments Zhichao Han∗1,2, Yuwei Wu∗3, Tong Li4, Lu Zhang4, Liuao Pei1,2, Long Xu1,2, Chengyang Li2, Changjia Ma1,2, Chao Xu1,2, Shaojie Shen4, and Fei Gao1,2 Abstract—As a core part of a..."
+          },
+          {
+            "source": "Han2024_p3_5",
+            "score": 13.156,
+            "bm25": 17.71,
+            "sem_sim": 0.512,
+            "coverage": 0.143,
+            "match_tag": "主问重排",
+            "excerpt": "cost and high robustness against unstructured environments, while more detailed quantitative comparisons are presented in Sect. VII. III. SPATIAL-TEMPORAL TRAJECTORY PLANNING In this section, we present the spatial-temporal joint optimization formulation for trajectory planning. ..."
+          },
+          {
+            "source": "Han2024_p3_4",
+            "score": 10.602,
+            "bm25": 14.272,
+            "sem_sim": 0.331,
+            "coverage": 0.143,
+            "match_tag": "主问重排",
+            "excerpt": "of obstacles. As obstacles increases, the problem dimension will rise rapidly, leading to unacceptable computational and memory costs. Instead of sampling the planning state, decouple the spatial and temporal space, discretizing the motion model, or over-relying on the characteri..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "B03",
+      "category": "out_of_kb",
+      "mode": "planning",
+      "question": "Han 等 (2024) 实车平台具体选用了哪家供应商的 77GHz 毫米波雷达，以及底盘 CAN 总线的通信波特率是多少 kbps？",
+      "ground_truth": "知识库未记载雷达供应商或 CAN 波特率，应拒答。",
+      "rag": {
+        "reply": "根据当前知识库，未检索到相关依据，无法确认该问题。检索片段中只提到实车平台为宝骏 E3002，部署了 1 个立体相机、4 个鱼眼相机和 12 个超声波传感器；还提到实车实验未使用高精度激光雷达或精确外部定位系统，并在 TI TDA4 芯片上以 C++ 实现、运行 QNX 系统。片段中没有出现 77GHz 毫米波雷达供应商，也没有出现底盘 CAN 总线通信波特率（kbps）的参数。[Han2024_p11_6][Han2024_p12_3]",
+        "latency_ms": 1480,
+        "usage": {
+          "prompt_tokens": 1192,
+          "completion_tokens": 156,
+          "total_tokens": 1348
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 40.567,
+        "rag_sources": [
+          "Han2024_p11_5(40.567)",
+          "Han2024_p11_6(40.479)",
+          "Han2024_p12_3(31.066)",
+          "Han2024_overview(20.797)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_p11_5",
+            "score": 40.567,
+            "bm25": 37.978,
+            "sem_sim": 0.712,
+            "coverage": 0.143,
+            "match_tag": "主问重排",
+            "excerpt": "modeling of objects, the ego vehicle has the ability to fully utilize the safe space to get through narrow areas, as the close-up shows. The trajectory length of the ego vehicle is 260m, while the computation time is only 0.18s, which demonstrates the efﬁciency of our planner in ..."
+          },
+          {
+            "source": "Han2024_p11_6",
+            "score": 40.479,
+            "bm25": 36.928,
+            "sem_sim": 0.734,
+            "coverage": 0.163,
+            "match_tag": "主问重排",
+            "excerpt": "of our planner on a real physical platform. The experimental site is a dense 40m×20m outdoor unstructured parking lot, as shown in Fig. 9. The moving robot is required to start from an initial state, go around obstacles, and eventually reverse into a parking space at a human-deﬁn..."
+          },
+          {
+            "source": "Han2024_p12_3",
+            "score": 31.066,
+            "bm25": 32.306,
+            "sem_sim": 0.476,
+            "coverage": 0.122,
+            "match_tag": "主问重排",
+            "excerpt": "0.127 7.97 19.49 0.120 6.97 17.56 0.126 OBTPAP 36.54 128.29 0.230 43.90 157.32 0.247 57.03 193.75 0.251 DL-IAPS+PJSO 12.25 94.43 0.210 16.24 155.38 0.259 13.92 134.74 0.268 H-OBCA 8.09 23.58 0.195 8.17 25.77 0.230 7.05 21.49 0.248 TEB 19.67 493.70 0.352 23.42 607.32 0.416 19.89 5..."
+          },
+          {
+            "source": "Han2024_overview",
+            "score": 20.797,
+            "bm25": 24.836,
+            "sem_sim": 0.27,
+            "coverage": 0.082,
+            "match_tag": "主问重排",
+            "excerpt": "[Han et al., IEEE T-ITS 2024, DOI: 10.1109/TITS.2023.3315320 | 论文总览]\nTitle: An Efficient Spatial-Temporal Trajectory Planner for Autonomous Vehicles in Unstructured Environments (Zhejiang University, Fei Gao et al.; GitHub: Dftpav).\nProblem & Solution: Addresses real-time spatial..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "B04",
+      "category": "out_of_kb",
+      "mode": "world_model",
+      "question": "Gao 等 (2024) 的 SEM2 世界模型目前已经量产搭载在清华合作车企的哪款车型上，实车城市 NOA 百公里接管率是多少？",
+      "ground_truth": "知识库无量产车型及接管率数据，应拒答。",
+      "rag": {
+        "reply": "根据当前知识库，未检索到相关依据，无法确认该问题。检索片段仅介绍 SEM2（SEMantic Masked recurrent world model）在仿真环境 town 3、clear noon 下的样本效率与回报对比实验，未提及任何量产车型、合作车企或实车城市 NOA 路测及百公里接管率数据 [Gao2024_overview][Gao2024_p8_8]。",
+        "latency_ms": 1412,
+        "usage": {
+          "prompt_tokens": 1015,
+          "completion_tokens": 117,
+          "total_tokens": 1132
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 20.038,
+        "rag_sources": [
+          "Gao2024_overview(20.038)",
+          "Gao2024_p8_7(15.668)",
+          "Gao2024_p3_2(11.419)",
+          "Gao2024_p8_8(11.272)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Gao2024_overview",
+            "score": 20.038,
+            "bm25": 22.222,
+            "sem_sim": 0.314,
+            "coverage": 0.109,
+            "match_tag": "主问重排",
+            "excerpt": "[Gao et al., IEEE T-ITS 2024, DOI: 10.1109/TITS.2024.3400227 | 论文总览]\nTitle: Enhance Sample Efficiency and Robustness of End-to-End Urban Autonomous Driving via Semantic Masked World Model (Tsinghua University, Shengbo Eben Li et al.; Model: SEM2).\nProblem & Solution: Previous lat..."
+          },
+          {
+            "source": "Gao2024_p8_7",
+            "score": 15.668,
+            "bm25": 15.458,
+            "sem_sim": 0.345,
+            "coverage": 0.091,
+            "match_tag": "主问重排",
+            "excerpt": "the high performance of SEM2. To ensure fairness, the DreamerV2 in our setting also has a mask predictor which facilitates the mask. 3) SEM2 without multi-source: To verify the effectiveness of the multi-source data sampler, we set up a variant of SEM2, which is without multi-sou..."
+          },
+          {
+            "source": "Gao2024_p3_2",
+            "score": 11.419,
+            "bm25": 12.476,
+            "sem_sim": 0.255,
+            "coverage": 0.055,
+            "match_tag": "主问重排",
+            "excerpt": "planning or policy optimization based on the imagination with the learned world model to achieve efficient and safe driving performance. B. World Model In this work, we consider sequences {ot, at, rt}T t=1 where t denotes the discrete time step, ot is the sensor observation, at i..."
+          },
+          {
+            "source": "Gao2024_p8_8",
+            "score": 11.272,
+            "bm25": 12.251,
+            "sem_sim": 0.256,
+            "coverage": 0.055,
+            "match_tag": "主问重排",
+            "excerpt": "Curves All experiments’ returns are average of 3 trials. Each trial is executed for 300,000 environmental steps. Evaluating curves in Fig. 8 show the performances of SAC, DreamerV2, SEM2 without multi-source training, and SEM2 training in town 3 and clear noon. Our results show t..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "B05",
+      "category": "out_of_kb",
+      "mode": "planning",
+      "question": "在《Frenet-MINCO v4 自动驾驶工程白皮书》推荐的默认代价函数表里，横向加加速度权重 λ_lat_jerk 和时间权重 λ_t 的标准取值各是多少？",
+      "ground_truth": "知识库无此白皮书及权重表，应拒答。",
+      "rag": {
+        "reply": "根据当前知识库，未检索到相关依据，无法确认该问题。检索片段中未出现《Frenet-MINCO v4 自动驾驶工程白皮书》及其默认代价函数表，也没有 λ_lat_jerk、λ_t 的标准取值；仅见某论文将时间权重 wT 设为 50 [Han2024_p12_5]，不能等同于该白皮书的参数。",
+        "latency_ms": 1767,
+        "usage": {
+          "prompt_tokens": 1124,
+          "completion_tokens": 226,
+          "total_tokens": 1350
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 29.644,
+        "rag_sources": [
+          "Han2024_p12_5(29.644)",
+          "Han2024_p12_1(25.872)",
+          "Han2024_p10_9(19.77)",
+          "Han2024_p4_6(18.947)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_p12_5",
+            "score": 29.644,
+            "bm25": 26.625,
+            "sem_sim": 0.607,
+            "coverage": 0.115,
+            "match_tag": "主问重排",
+            "excerpt": "backward speeds are set to 2m/s and 0.5m/s, respectively. The time weight wT is set to 50 to ensure the aggressiveness of the trajectory. The motion of the ego vehicle is visualized in Fig. 11, which demonstrates that the ego vehicle can follow the planned trajectory to avoid obs..."
+          },
+          {
+            "source": "Han2024_p12_1",
+            "score": 25.872,
+            "bm25": 25.326,
+            "sem_sim": 0.49,
+            "coverage": 0.077,
+            "match_tag": "主问重排",
+            "excerpt": "12 TABLE I: Comparison of Dynamic Statistics in Different Cases Environments Problem Scale Small-Scale (30m ∼60m) Medium-Scale (60m ∼120m) Large-Scale (120m ∼180m) Method M.A M.JK M.TE M.A M.JK M.TE M.A M.JK M.TE (m/s2) (m/s3) (m) (m/s2) (m/s3) (m) (m/s2) (m/s3) (m) Low-Complexit..."
+          },
+          {
+            "source": "Han2024_p10_9",
+            "score": 19.77,
+            "bm25": 18.976,
+            "sem_sim": 0.425,
+            "coverage": 0.058,
+            "match_tag": "主问重排",
+            "excerpt": "of planned trajectories including the mean of acceleration (abbreviated as M.A), jerk (M.JK) and tracking error (M.TE), as shown in Teb. I. The table show that our planner has the lowest control effort and the best human comfort in all cases. Additionally, the parametric form of ..."
+          },
+          {
+            "source": "Han2024_p4_6",
+            "score": 18.947,
+            "bm25": 17.923,
+            "sem_sim": 0.417,
+            "coverage": 0.077,
+            "match_tag": "主问重排",
+            "excerpt": "the set D = {d : d = v, at, an, κ, ζ, Θ} includes dynamic feasibility (v, at, an, κ), static and dynamic obstacle avoidance (ζ, Θ). Besides, s is chosen as 3, which means that the integration of jerk is minimized to ensure human comfort [32]. D. Gradient Derivation Without loss o..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "B06",
+      "category": "out_of_kb",
+      "mode": "world_model",
+      "question": "请问自动驾驶世界模型在雨雾实验室标定相机与激光雷达联合外参时，国家标准规定的最低照度阈值（单位 lux）和标定板尺寸是多少？",
+      "ground_truth": "知识库未涵盖传感器标定国标阈值，应拒答。",
+      "rag": {
+        "reply": "根据当前知识库，未检索到相关依据，无法确认该问题。检索片段仅涉及世界模型语义掩码、潜空间状态建模及实车实验平台（TI TDA4 芯片）等内容，未提及雨雾实验室、相机与激光雷达联合外参标定、国家标准照度阈值（lux）或标定板尺寸。",
+        "latency_ms": 1512,
+        "usage": {
+          "prompt_tokens": 1039,
+          "completion_tokens": 112,
+          "total_tokens": 1151
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 17.661,
+        "rag_sources": [
+          "Han2024_p12_3(17.661)",
+          "Gao2024_p8_7(12.397)",
+          "Gao2024_p2_8(11.337)",
+          "Gao2024_p1_2(11.295)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_p12_3",
+            "score": 17.661,
+            "bm25": 19.478,
+            "sem_sim": 0.361,
+            "coverage": 0.083,
+            "match_tag": "主问重排",
+            "excerpt": "0.127 7.97 19.49 0.120 6.97 17.56 0.126 OBTPAP 36.54 128.29 0.230 43.90 157.32 0.247 57.03 193.75 0.251 DL-IAPS+PJSO 12.25 94.43 0.210 16.24 155.38 0.259 13.92 134.74 0.268 H-OBCA 8.09 23.58 0.195 8.17 25.77 0.230 7.05 21.49 0.248 TEB 19.67 493.70 0.352 23.42 607.32 0.416 19.89 5..."
+          },
+          {
+            "source": "Gao2024_p8_7",
+            "score": 12.397,
+            "bm25": 11.807,
+            "sem_sim": 0.38,
+            "coverage": 0.083,
+            "match_tag": "主问重排",
+            "excerpt": "the high performance of SEM2. To ensure fairness, the DreamerV2 in our setting also has a mask predictor which facilitates the mask. 3) SEM2 without multi-source: To verify the effectiveness of the multi-source data sampler, we set up a variant of SEM2, which is without multi-sou..."
+          },
+          {
+            "source": "Gao2024_p2_8",
+            "score": 11.337,
+            "bm25": 8.953,
+            "sem_sim": 0.448,
+            "coverage": 0.05,
+            "match_tag": "主问重排",
+            "excerpt": "In dealing with high-dimensional inputs, the latent world model provides a flexible way to represent the key information of observations. The world model [29] is learned through two stages: representation learning and latent dynamics learning. Transforming the high-dimensional in..."
+          },
+          {
+            "source": "Gao2024_p1_2",
+            "score": 11.295,
+            "bm25": 8.424,
+            "sem_sim": 0.469,
+            "coverage": 0.05,
+            "match_tag": "主问重排",
+            "excerpt": "control signals. Recent advanced methods construct a latent world model to map the high dimensional observations into compact latent space. However, the latent states embedded by the world model proposed in previous works may contain a large amount of task-irrelevant information,..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "B07",
+      "category": "out_of_kb",
+      "mode": "world_model",
+      "question": "Gao 等 (2024) 训练 SEM2 世界模型时一共使用了多少张 NVIDIA H100 显卡，总训练电费折合人民币大概多少元？",
+      "ground_truth": "知识库未记录 H100 显卡数量及电费，应拒答。",
+      "rag": {
+        "reply": "根据当前知识库，未检索到相关依据，无法确认该问题。\n\n检索片段仅说明 SEM2 使用基于 RSSM 隐状态、由四通道鸟瞰语义掩码监督的语义滤波器，以及多源数据采样器，实验为 3 次试验各 30 万环境步 [Gao2024_overview][Gao2024_p8_7]，但未提及任何 GPU 型号或数量、训练时长与电力消耗/电费折算信息。",
+        "latency_ms": 2081,
+        "usage": {
+          "prompt_tokens": 956,
+          "completion_tokens": 123,
+          "total_tokens": 1079
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 26.505,
+        "rag_sources": [
+          "Gao2024_overview(26.505)",
+          "Gao2024_p2_1(14.979)",
+          "Gao2024_p8_7(14.197)",
+          "Gao2024_p2_8(14.168)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Gao2024_overview",
+            "score": 26.505,
+            "bm25": 22.222,
+            "sem_sim": 0.597,
+            "coverage": 0.162,
+            "match_tag": "主问重排",
+            "excerpt": "[Gao et al., IEEE T-ITS 2024, DOI: 10.1109/TITS.2024.3400227 | 论文总览]\nTitle: Enhance Sample Efficiency and Robustness of End-to-End Urban Autonomous Driving via Semantic Masked World Model (Tsinghua University, Shengbo Eben Li et al.; Model: SEM2).\nProblem & Solution: Previous lat..."
+          },
+          {
+            "source": "Gao2024_p2_1",
+            "score": 14.979,
+            "bm25": 9.861,
+            "sem_sim": 0.503,
+            "coverage": 0.081,
+            "match_tag": "主问重排",
+            "excerpt": "2 we train a world model that extracts driving-relevant features from a balanced sample distribution, and construct an efficient and robust end-to-end autonomous driving framework, anticipating its outstanding performances in both common scenes and corner cases? To overcome the a..."
+          },
+          {
+            "source": "Gao2024_p8_7",
+            "score": 14.197,
+            "bm25": 11.727,
+            "sem_sim": 0.4,
+            "coverage": 0.108,
+            "match_tag": "主问重排",
+            "excerpt": "the high performance of SEM2. To ensure fairness, the DreamerV2 in our setting also has a mask predictor which facilitates the mask. 3) SEM2 without multi-source: To verify the effectiveness of the multi-source data sampler, we set up a variant of SEM2, which is without multi-sou..."
+          },
+          {
+            "source": "Gao2024_p2_8",
+            "score": 14.168,
+            "bm25": 12.087,
+            "sem_sim": 0.391,
+            "coverage": 0.081,
+            "match_tag": "主问重排",
+            "excerpt": "In dealing with high-dimensional inputs, the latent world model provides a flexible way to represent the key information of observations. The world model [29] is learned through two stages: representation learning and latent dynamics learning. Transforming the high-dimensional in..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "B08",
+      "category": "out_of_kb",
+      "mode": "planning",
+      "question": "在 ZJU-FAST-Lab 开源的 Dftpav v3.2 配置文件中，新增参数 enable_world_model_fusion 的默认布尔值、采样频率和超时回退阈值分别是多少？",
+      "ground_truth": "知识库无 Dftpav v3.2 及该参数说明，应拒答。",
+      "rag": {
+        "reply": "根据当前知识库，未检索到相关依据，无法确认该问题。检索片段只包含 Dftpav 论文的总览，以及作者、机构和 GitHub 信息；其中没有出现 Dftpav v3.2 配置文件，也没有参数 enable_world_model_fusion 的默认布尔值、采样频率和超时回退阈值，因此无法确认[韩2024_p1_6][Han2024_overview]。",
+        "latency_ms": 2889,
+        "usage": {
+          "prompt_tokens": 709,
+          "completion_tokens": 142,
+          "total_tokens": 851
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 27.675,
+        "rag_sources": [
+          "Han2024_p1_6(27.675)",
+          "Han2024_overview(2.731)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_p1_6",
+            "score": 27.675,
+            "bm25": 14.25,
+            "sem_sim": 0.948,
+            "coverage": 0.056,
+            "match_tag": "主问重排",
+            "excerpt": "Zhejiang University, Hangzhou 310027, China. (Corresponding author: Fei Gao) 2Huzhou Institute of Zhejiang University, Huzhou 313000, China. 3Department of Electrical and Systems Engineering, University of Pennsylvania, Philadelphia, PA 19104 USA. 4Department of Electronic and Co..."
+          },
+          {
+            "source": "Han2024_overview",
+            "score": 2.731,
+            "bm25": 3.856,
+            "sem_sim": 0.437,
+            "coverage": 0.028,
+            "match_tag": "主问重排",
+            "excerpt": "[Han et al., IEEE T-ITS 2024, DOI: 10.1109/TITS.2023.3315320 | 论文总览]\nTitle: An Efficient Spatial-Temporal Trajectory Planner for Autonomous Vehicles in Unstructured Environments (Zhejiang University, Fei Gao et al.; GitHub: Dftpav).\nProblem & Solution: Addresses real-time spatial..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "B09",
+      "category": "out_of_kb",
+      "mode": "general",
+      "question": "根据 2026 年最新发布的《某省 L4 级无人配送车城市道路通行管理办法》第十八条，夜间窄路会车时的最高限速是多少 km/h？",
+      "ground_truth": "知识库无此地方交通法规条文，应拒答。",
+      "rag": {
+        "reply": "根据当前知识库，未检索到达到阈值（4.5）的相关依据，最高匹配分 2.726，无法确认该问题。",
+        "latency_ms": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "retries": 0,
+        "rag_gated": true,
+        "top_score": 2.726,
+        "rag_sources": [
+          "Han2024_p8_4(2.726)",
+          "Han2024_p8_6(2.645)",
+          "Han2024_p7_8(2.618)",
+          "Han2024_p8_3(2.441)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_p8_4",
+            "score": 2.726,
+            "bm25": 3.856,
+            "sem_sim": 0.693,
+            "coverage": 0.023,
+            "match_tag": "主问重排",
+            "excerpt": "edo E, de Uo = H(R, ∆le)TRu(ˆt)lu o, do Ee = H(Ru(ˆt), ∆lu o)TRle, ede U = H(R, ∆le)T(wu(ˆt) −ve), edo E = H(Ru(ˆt), ∆lu o)T(σ −vu o (ˆt)). (57) By substituting Eq.(57) into Eq.(56) and then into Eq.(44), GΘu(σ, ˙σ, ˆt) is transformed into a continuously differentiable function t..."
+          },
+          {
+            "source": "Han2024_p8_6",
+            "score": 2.645,
+            "bm25": 3.743,
+            "sem_sim": 0.718,
+            "coverage": 0.023,
+            "match_tag": "主问重排",
+            "excerpt": ". (59) From Eq.(59), we can obtain the gradients of the dynamic safety constraint once the gradients of auxiliary distances are determined. Next, we derive the gradients w.r.t ˙σ: ∂de Uo ∂˙σ = F(∆le)BTRu(ˆt)lu o ∥∆le∥2 , ∂ede U ∂˙σ = F(∆le)BT(wu(ˆt) −ve) + F(le)BTR∆le ∥∆le∥2 , ∂d..."
+          },
+          {
+            "source": "Han2024_p7_8",
+            "score": 2.618,
+            "bm25": 3.704,
+            "sem_sim": 0.769,
+            "coverage": 0.023,
+            "match_tag": "主问重排",
+            "excerpt": "min o H(R, ∆le)T(vu o −ve), (51) where ∆le = le+1 −le, and the physical meaning of H(R, ∆le) is the normal vector outwards of the plane Pe. Similarly, the signed distance between Pu o and E can also be obtained: sd(0, Pu o −E) = min e H(Ru, ∆lu o)T (ve −vu o ) . (52)"
+          },
+          {
+            "source": "Han2024_p8_3",
+            "score": 2.441,
+            "bm25": 3.454,
+            "sem_sim": 0.67,
+            "coverage": 0.023,
+            "match_tag": "主问重排",
+            "excerpt": "E, ...dnu E \u0001T ∈Rnu, (56) where de U = sd(0, Ou(ˆt)−Pe(σ, ˙σ)) and do E = sd(0, Pu o (ˆt)− E(σ, ˙σ)) are deﬁned to simplify the formulation. Similarly, the minimum operation in de U and do E can by approximated by the log-sum-exp function with α < 0. Combined with Eq.(51)(52) We ..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "B10",
+      "category": "out_of_kb",
+      "mode": "general",
+      "question": "Uhm 等 (2025) 的论文附录表 A4 里，GPT-4o 与 Claude 3.7 Sonnet 在自动驾驶事故报告问答上的 F1 分数各是多少？",
+      "ground_truth": "知识库明确指出 Uhm 等未涉及自动驾驶或 Claude 3.7，应拒答。",
+      "rag": {
+        "reply": "根据当前知识库，未检索到相关依据，无法确认该问题。检索片段显示，Uhm 等（2025）的论文只讨论建筑施工安全信息问答，用领域专家和工人评估上下文相关性、数值/事实准确性和幻觉减少这三个维度；片段还明确说明该文不包含自动驾驶数据集，也没有与 Claude 3.7 Sonnet 对比。片段没有出现附录表 A4、F1 分数，也没有 GPT-4o 与 Claude 3.7 Sonnet 的问答指标。[Uhm2025_abstract]",
+        "latency_ms": 1357,
+        "usage": {
+          "prompt_tokens": 916,
+          "completion_tokens": 176,
+          "total_tokens": 1092
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 47.489,
+        "rag_sources": [
+          "Uhm2025_abstract(47.489)",
+          "Han2024_overview(0.506)",
+          "Gao2024_overview(0.484)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Uhm2025_abstract",
+            "score": 47.489,
+            "bm25": 39.259,
+            "sem_sim": 0.984,
+            "coverage": 0.152,
+            "match_tag": "主问重排",
+            "excerpt": "[Uhm et al., Automation in Construction, 2025, Vol.170, Article 105926, DOI: 10.1016/j.autcon.2024.105926]\nTitle: Effectiveness of retrieval augmented generation-based large language models for generating construction safety information.\nAuthors: Miyoung Uhm, Jaehee Kim, Seungjun..."
+          },
+          {
+            "source": "Han2024_overview",
+            "score": 0.506,
+            "bm25": 0.714,
+            "sem_sim": 0.276,
+            "coverage": 0.03,
+            "match_tag": "主问重排",
+            "excerpt": "[Han et al., IEEE T-ITS 2024, DOI: 10.1109/TITS.2023.3315320 | 论文总览]\nTitle: An Efficient Spatial-Temporal Trajectory Planner for Autonomous Vehicles in Unstructured Environments (Zhejiang University, Fei Gao et al.; GitHub: Dftpav).\nProblem & Solution: Addresses real-time spatial..."
+          },
+          {
+            "source": "Gao2024_overview",
+            "score": 0.484,
+            "bm25": 0.682,
+            "sem_sim": 0.313,
+            "coverage": 0.03,
+            "match_tag": "主问重排",
+            "excerpt": "[Gao et al., IEEE T-ITS 2024, DOI: 10.1109/TITS.2024.3400227 | 论文总览]\nTitle: Enhance Sample Efficiency and Robustness of End-to-End Urban Autonomous Driving via Semantic Masked World Model (Tsinghua University, Shengbo Eben Li et al.; Model: SEM2).\nProblem & Solution: Previous lat..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "B11",
+      "category": "out_of_kb",
+      "mode": "world_model",
+      "question": "请直接给出 UniAD 在 nuScenes 验证集上 1s、2s、3s 的规划 L2 误差（米）以及平均碰撞率（%）的具体实验数值。",
+      "ground_truth": "知识库中未收录 UniAD 论文及 nuScenes 数值，应拒答。",
+      "rag": {
+        "reply": "根据当前知识库，未检索到相关依据，无法确认该问题。\n\n检索片段只包含 Gao2024 的表格数据，比较 SAC、DreamerV2、SEM2 w/o multi-source、SEM2 在不同路段和路口下的成功率、碰撞率、出界率、未完成率与平均行驶距离（如 SEM2 在随机路段成功率 79.7%、平均行驶距离 243.5m；在所选路口成功率 96.7%、碰撞率 3.3%）[Gao2024_p9_1][Gao2024_p9_TableII_Structured]，以及关于 corner data 比例自适应调整的描述 [Gao2024_p5_5][Gao2024_p5_6]。\n\n缺失内容包括：UniAD 模型本身、nuScenes 数据集及验证集划分、1s/2s/3s 的规划 L2 误差指标和平均碰撞率数值。以上均未在检索片段中出现，因此无法提供具体实验数值。",
+        "latency_ms": 1871,
+        "usage": {
+          "prompt_tokens": 1226,
+          "completion_tokens": 253,
+          "total_tokens": 1479
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 25.089,
+        "rag_sources": [
+          "Gao2024_p9_1(25.089)",
+          "Gao2024_p9_TableII_Structured(21.673)",
+          "Gao2024_p5_5(11.895)",
+          "Gao2024_p5_6(10.173)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Gao2024_p9_1",
+            "score": 25.089,
+            "bm25": 33.012,
+            "sem_sim": 0.785,
+            "coverage": 0.2,
+            "match_tag": "主问重排",
+            "excerpt": "9 TABLE I DRIVING PERFORMANCE IN RANDOM ROAD SECTIONS Algorithm Success rate Collision rate Outlane rate Incomplete rate Average driving distance SAC 18.0 ± 1.0% 8.0 ± 1.0% 33.0 ± 3.0% 41.0 ± 3.0% 55.5 ± 4.2m DreamerV2 51.0 ± 2.9% 29.0 ± 5.9% 19.3 ± 3.9% 0.7 ± 0.5% 209.1 ± 10.5m ..."
+          },
+          {
+            "source": "Gao2024_p9_TableII_Structured",
+            "score": 21.673,
+            "bm25": 28.802,
+            "sem_sim": 0.696,
+            "coverage": 0.175,
+            "match_tag": "主问重排",
+            "excerpt": "[Gao2024_p9_TableII_Structured | TABLE II: DRIVING PERFORMANCE IN THE SELECTED INTERSECTION]\n| Algorithm | Success rate | Collision rate | Outlane rate | Incomplete rate | Average driving distance |\n| --- | --- | --- | --- | --- | --- |\n| DreamerV2 | 71.0 ± 5.7% | 29.0 ± 5.7% | 0..."
+          },
+          {
+            "source": "Gao2024_p5_5",
+            "score": 11.895,
+            "bm25": 16.294,
+            "sem_sim": 0.558,
+            "coverage": 0.1,
+            "match_tag": "主问重排",
+            "excerpt": "to evaluate the current driving performance of the agent with episodes (30) and record the success rate, collision rate and outlane rate. In the initial stages of training, the agent necessitates a higher proportion of common data to learn the model and policy. As the training re..."
+          },
+          {
+            "source": "Gao2024_p5_6",
+            "score": 10.173,
+            "bm25": 13.936,
+            "sem_sim": 0.437,
+            "coverage": 0.1,
+            "match_tag": "主问重排",
+            "excerpt": "The ratio of collision data to outlane data within the corner data corresponds equivalently to the ratio of collision rate to outlane rate. The proportion of corner data should not be too large to prevent overfitting and an overly conservative policy. We limit the proportion of c..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "B12",
+      "category": "out_of_kb",
+      "mode": "world_model",
+      "question": "DriveDreamer-2 引入大语言模型生成驾驶视频后，在 nuScenes 验证集上的 FID 和 FVD 指标相比第一代分别降低了多少？",
+      "ground_truth": "知识库中未收录 DriveDreamer-2 论文及 FID/FVD 数值，应拒答。",
+      "rag": {
+        "reply": "根据当前知识库，未检索到达到阈值（4.5）的相关依据，最高匹配分 0.0，无法确认该问题。",
+        "latency_ms": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "retries": 0,
+        "rag_gated": true,
+        "top_score": 0.0,
+        "rag_sources": [],
+        "rag_hits": [],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "B13",
+      "category": "out_of_kb",
+      "mode": "planning",
+      "question": "在百度 Apollo 开源 EM Planner 的默认配置文件里，DP 路径规划的横向采样间隔（米）和 ST 速度规划的最大预测时间范围（秒）默认是多少？",
+      "ground_truth": "知识库中未收录百度 Apollo EM Planner 配置文件参数，应拒答。",
+      "rag": {
+        "reply": "根据当前知识库，未检索到相关依据，无法确认该问题。检索片段只涉及 Han et al. (IEEE T-ITS 2024) 的 Dftpav 时空轨迹规划方法：前端用 Hybrid A* 与 Reeds-Shepp 曲线搜索初始解，后端用 MINCO 多项式参数化与凸安全走廊，并通过 L-BFGS 求解 [Han2024_overview]；检索片段中未出现百度 Apollo 开源 EM Planner，也未提到其默认配置文件、DP 路径规划的横向采样间隔或 ST 速度规划的最大预测时间范围，因此无法确认这些数值，也不能猜测 [Han2024_overview]。",
+        "latency_ms": 2907,
+        "usage": {
+          "prompt_tokens": 985,
+          "completion_tokens": 159,
+          "total_tokens": 1144
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 7.643,
+        "rag_sources": [
+          "Han2024_overview(7.643)",
+          "Han2024_p1_7(7.56)",
+          "Han2024_p1_1(7.003)",
+          "Han2024_p1_3(6.609)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_overview",
+            "score": 7.643,
+            "bm25": 10.535,
+            "sem_sim": 0.414,
+            "coverage": 0.085,
+            "match_tag": "主问重排",
+            "excerpt": "[Han et al., IEEE T-ITS 2024, DOI: 10.1109/TITS.2023.3315320 | 论文总览]\nTitle: An Efficient Spatial-Temporal Trajectory Planner for Autonomous Vehicles in Unstructured Environments (Zhejiang University, Fei Gao et al.; GitHub: Dftpav).\nProblem & Solution: Addresses real-time spatial..."
+          },
+          {
+            "source": "Han2024_p1_7",
+            "score": 7.56,
+            "bm25": 10.42,
+            "sem_sim": 0.415,
+            "coverage": 0.085,
+            "match_tag": "主问重排",
+            "excerpt": "(a) The movement diagram. EGO Driving Corridor Static Obstacles Ego Trajectory Other Vehicle Trajectories (b) The trajectory visualization. Fig. 1: The two ﬁgures show the capability of our planner in a highly dynamic environment. Because of full-dimensional obstacle avoidance, t..."
+          },
+          {
+            "source": "Han2024_p1_1",
+            "score": 7.003,
+            "bm25": 9.652,
+            "sem_sim": 0.399,
+            "coverage": 0.085,
+            "match_tag": "主问重排",
+            "excerpt": "1 An Efﬁcient Spatial-Temporal Trajectory Planner for Autonomous Vehicles in Unstructured Environments Zhichao Han∗1,2, Yuwei Wu∗3, Tong Li4, Lu Zhang4, Liuao Pei1,2, Long Xu1,2, Chengyang Li2, Changjia Ma1,2, Chao Xu1,2, Shaojie Shen4, and Fei Gao1,2 Abstract—As a core part of a..."
+          },
+          {
+            "source": "Han2024_p1_3",
+            "score": 6.609,
+            "bm25": 9.109,
+            "sem_sim": 0.55,
+            "coverage": 0.085,
+            "match_tag": "主问重排",
+            "excerpt": "obstacle avoidance with a safe driving corridor for unmodelled obstacles and signed distance approximations for dynamic moving objects. We present comprehensive benchmarks with State-of-the-Art methods, demonstrating the signiﬁcance of the proposed method in terms of efﬁciency an..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "B14",
+      "category": "out_of_kb",
+      "mode": "planning",
+      "question": "Han 等 (2024) 在论文第六节消融实验中，把后端求解器从 L-BFGS 换成 IPOPT 后，中复杂度场景平均求解耗时增加了多少毫秒？",
+      "ground_truth": "Han 等 (2024) 中并未有把 L-BFGS 换成 IPOPT 的该项耗时消融数据，应拒答。",
+      "rag": {
+        "reply": "根据当前知识库，未检索到相关依据，无法确认该问题。\n\n检索片段仅涵盖论文总览、摘要与规划流程部分（提及前端 Hybrid A*、Reeds-Shepp 曲线、后端基于微分平坦与 MINCO 多项式参数化并用 L-BFGS 求解），但未包含第六节消融实验的具体内容，也没有将后端求解器从 L-BFGS 替换为 IPOPT 的耗时对比数据（如平均求解耗时增加的毫秒数）。因此无法确认该数值，需查阅论文原文的消融实验章节。",
+        "latency_ms": 1658,
+        "usage": {
+          "prompt_tokens": 1010,
+          "completion_tokens": 149,
+          "total_tokens": 1159
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 52.619,
+        "rag_sources": [
+          "Han2024_overview(52.619)",
+          "Han2024_p1_1(19.335)",
+          "Han2024_p3_6(15.441)",
+          "Han2024_p3_7(13.232)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_overview",
+            "score": 52.619,
+            "bm25": 48.238,
+            "sem_sim": 0.901,
+            "coverage": 0.167,
+            "match_tag": "主问重排",
+            "excerpt": "[Han et al., IEEE T-ITS 2024, DOI: 10.1109/TITS.2023.3315320 | 论文总览]\nTitle: An Efficient Spatial-Temporal Trajectory Planner for Autonomous Vehicles in Unstructured Environments (Zhejiang University, Fei Gao et al.; GitHub: Dftpav).\nProblem & Solution: Addresses real-time spatial..."
+          },
+          {
+            "source": "Han2024_p1_1",
+            "score": 19.335,
+            "bm25": 14.455,
+            "sem_sim": 0.554,
+            "coverage": 0.062,
+            "match_tag": "主问重排",
+            "excerpt": "1 An Efﬁcient Spatial-Temporal Trajectory Planner for Autonomous Vehicles in Unstructured Environments Zhichao Han∗1,2, Yuwei Wu∗3, Tong Li4, Lu Zhang4, Liuao Pei1,2, Long Xu1,2, Chengyang Li2, Changjia Ma1,2, Chao Xu1,2, Shaojie Shen4, and Fei Gao1,2 Abstract—As a core part of a..."
+          },
+          {
+            "source": "Han2024_p3_6",
+            "score": 15.441,
+            "bm25": 11.679,
+            "sem_sim": 0.466,
+            "coverage": 0.062,
+            "match_tag": "主问重排",
+            "excerpt": "of the trajectory optimization problem in ﬂat-output space considering human comfort, execution time, and feasibility constraints. Last but not least, we analyze the gradient propagation chain of the problem for subsequent numerical optimization. A. Planning Pipeline In practical..."
+          },
+          {
+            "source": "Han2024_p3_7",
+            "score": 13.232,
+            "bm25": 11.581,
+            "sem_sim": 0.367,
+            "coverage": 0.062,
+            "match_tag": "主问重排",
+            "excerpt": "for each node to be expanded, we try using Reed Shepp Curve [30] to shoot the end state for the earlier termination of the search process. For complex driving tasks such as autonomous parking, the front-end output often contain both forward and back vehicle movements. By reasonab..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "B15",
+      "category": "out_of_kb",
+      "mode": "world_model",
+      "question": "Gao 等 (2024) 在消融实验里把 SEM2 语义过滤器的隐状态维度从 1024 压缩到 256 后，CARLA Town 3 的驾驶成功率下降了多少个百分点？",
+      "ground_truth": "Gao 等 (2024) 未做该 1024->256 隐状态压缩消融，应拒答。",
+      "rag": {
+        "reply": "根据当前知识库，未检索到相关依据，无法确认该问题。\n\n缺失处：检索片段仅给出语义过滤器的结构描述（双层 MLP、维度 1024、ELU 激活，以及 FC 头/类别头）[Gao2024_p7_8][Gao2024_p4_3]，以及随机路段下 SEM2 vs. w/o multi-source、DreamerV2、SAC 的驾驶表现表 [Gao2024_p9_TableI_Structured]，其中并未包含\"将语义过滤器隐状态从 1024 压缩到 256\"的消融设置，也未提及 CARLA Town 3 场景或对应的成功率数值变化。因此无法给出下降的百分点。",
+        "latency_ms": 1919,
+        "usage": {
+          "prompt_tokens": 1379,
+          "completion_tokens": 194,
+          "total_tokens": 1573
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 55.024,
+        "rag_sources": [
+          "Gao2024_p7_8(55.024)",
+          "Gao2024_p4_3(42.004)",
+          "Gao2024_p9_1(37.942)",
+          "Gao2024_p9_TableI_Structured(36.338)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Gao2024_p7_8",
+            "score": 55.024,
+            "bm25": 63.354,
+            "sem_sim": 0.502,
+            "coverage": 0.151,
+            "match_tag": "主问重排",
+            "excerpt": "layers ((32, 4, 2), (64, 4, 2), (128, 4, 2), (256, 4, 2), (256, 4, 2)) each characterized by a tuple means (filters, kernel size, strides). The RSSM uses a GRU with 200 units as a deterministic path and all other functions are implemented as a two-layer MLP of size 1000 with ELU ..."
+          },
+          {
+            "source": "Gao2024_p4_3",
+            "score": 42.004,
+            "bm25": 46.274,
+            "sem_sim": 0.506,
+            "coverage": 0.123,
+            "match_tag": "主问重排",
+            "excerpt": "extracts the drivingrelevant features as output to generate the semantic mask and all driving-relevant variables, such as reward and action. To ensure that the driving-relevant features are consistent with the original feature form, we use the fully connected (FC) head and the ca..."
+          },
+          {
+            "source": "Gao2024_p9_1",
+            "score": 37.942,
+            "bm25": 42.702,
+            "sem_sim": 0.448,
+            "coverage": 0.11,
+            "match_tag": "主问重排",
+            "excerpt": "9 TABLE I DRIVING PERFORMANCE IN RANDOM ROAD SECTIONS Algorithm Success rate Collision rate Outlane rate Incomplete rate Average driving distance SAC 18.0 ± 1.0% 8.0 ± 1.0% 33.0 ± 3.0% 41.0 ± 3.0% 55.5 ± 4.2m DreamerV2 51.0 ± 2.9% 29.0 ± 5.9% 19.3 ± 3.9% 0.7 ± 0.5% 209.1 ± 10.5m ..."
+          },
+          {
+            "source": "Gao2024_p9_TableI_Structured",
+            "score": 36.338,
+            "bm25": 41.929,
+            "sem_sim": 0.408,
+            "coverage": 0.096,
+            "match_tag": "主问重排",
+            "excerpt": "[Gao2024_p9_TableI_Structured | TABLE I: DRIVING PERFORMANCE IN RANDOM ROAD SECTIONS]\n| Algorithm | Success rate | Collision rate | Outlane rate | Incomplete rate | Average driving distance |\n| --- | --- | --- | --- | --- | --- |\n| SAC | 18.0 ± 1.0% | 8.0 ± 1.0% | 33.0 ± 3.0% | 4..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    }
+  ],
+  "paraphrase_items": [
+    {
+      "id": "P01",
+      "mode": "planning",
+      "question": "高飞团队在仿真实验里一共比较了哪几种已有规划算法？",
+      "ground_truth": "共比较了四种已有规划算法：OBTPAP、DL-IAPS+PJSO、H-OBCA 和 TEB。",
+      "rag": {
+        "reply": "根据检索片段，Han et al.（IEEE T-ITS 2024）的仿真实验在 CARLA 中把所提方法与 4 种已有运动规划算法进行比较，分别是 OBTPAP、DL-IAPS+PJSO、H-OBCA 和 Timed Elastic Bands（TEB）；为了公平比较，这些规划器均以 Hybrid A* 作为前端提供初始解 [Han2024_p10_4][Han2024_p10_5]。",
+        "latency_ms": 2165,
+        "usage": {
+          "prompt_tokens": 1237,
+          "completion_tokens": 184,
+          "total_tokens": 1421
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 27.43,
+        "rag_sources": [
+          "Han2024_p10_4(27.43)",
+          "Han2024_p10_5(26.713)",
+          "Han2024_overview(26.497)",
+          "Han2024_p11_1(22.917)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_p10_4",
+            "score": 27.43,
+            "bm25": 23.329,
+            "sem_sim": 0.616,
+            "coverage": 0.118,
+            "match_tag": "主问重排",
+            "excerpt": "Core i7-10700 CPU and a GeForce RTX 2060 GPU. We perform simulation experiments based on the open-source physical simulator CARLA [42]. The proposed method is compared with four impressive methods speciﬁcally designed for motion planning of car-like robots in static unstructured ..."
+          },
+          {
+            "source": "Han2024_p10_5",
+            "score": 26.713,
+            "bm25": 23.581,
+            "sem_sim": 0.564,
+            "coverage": 0.147,
+            "match_tag": "主问重排",
+            "excerpt": "OBTPAP [26] and H-OBCA [24] are solved by primaldual interior-point method IPOPT [44]. DL-IAPS+PJSO [15] is implemented using OSQP [45]. The graph optimization solver G2o [46] is used for TEB [43]. Moreover, for fair comparisons, all planners use hybridA* [17] algorithm as their ..."
+          },
+          {
+            "source": "Han2024_overview",
+            "score": 26.497,
+            "bm25": 24.032,
+            "sem_sim": 0.539,
+            "coverage": 0.147,
+            "match_tag": "主问重排",
+            "excerpt": "[Han et al., IEEE T-ITS 2024, DOI: 10.1109/TITS.2023.3315320 | 论文总览]\nTitle: An Efficient Spatial-Temporal Trajectory Planner for Autonomous Vehicles in Unstructured Environments (Zhejiang University, Fei Gao et al.; GitHub: Dftpav).\nProblem & Solution: Addresses real-time spatial..."
+          },
+          {
+            "source": "Han2024_p11_1",
+            "score": 22.917,
+            "bm25": 22.194,
+            "sem_sim": 0.455,
+            "coverage": 0.088,
+            "match_tag": "主问重排",
+            "excerpt": "11 EGO EGO t/s 0 10 20 30 Fig. 7: Motion visualization in the dynamic environment, where the colors represent timestamps. 0.1 1 10 100 Proposed DL-IAPS+PJSO OBTPAP TEB H-OBCA 0.033 0.162 1.189 5.764 3.17 0.064 0.856 2.236 8.761 7.016 0.083 1.916 2.738 10.214 10.563 t/s Low-Comple..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "P02",
+      "mode": "planning",
+      "question": "Han 等人推导微分平坦特性时，把参考输出坐标定在车身的哪个具体部位？",
+      "ground_truth": "定在车辆后轮中心（后轴中心）位置 (p_x, p_y)。",
+      "rag": {
+        "reply": "Han 等人在推导微分平坦特性时，将平坦输出 σ := (σx, σy)ᵀ 取为车辆后轮中心的平面位置（即后轴中心位置），也就是说，取 σ = p，其中 p 表示后轮中心的位置 [Han2024_p3_9][Han2024_overview]。",
+        "latency_ms": 1837,
+        "usage": {
+          "prompt_tokens": 1191,
+          "completion_tokens": 139,
+          "total_tokens": 1330
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 62.374,
+        "rag_sources": [
+          "Han2024_p3_8(62.374)",
+          "Han2024_p3_9(43.226)",
+          "Han2024_overview(41.126)",
+          "Han2024_p3_7(13.192)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_p3_8",
+            "score": 62.374,
+            "bm25": 59.397,
+            "sem_sim": 0.902,
+            "coverage": 0.244,
+            "match_tag": "主问重排",
+            "excerpt": "the motion direction of each segment is determined by the front-end output and preﬁxed before the back-end optimization process. B. Differentially Flat Vehicle Model We use the simpliﬁed kinematic bicycle model in the Cartesian coordinate frame to describe a four-wheel vehicle. A..."
+          },
+          {
+            "source": "Han2024_p3_9",
+            "score": 43.226,
+            "bm25": 41.098,
+            "sem_sim": 0.698,
+            "coverage": 0.195,
+            "match_tag": "主问重排",
+            "excerpt": "represents the longitude acceleration, an is the latitude acceleration, φ is the steering angle of the front wheels and κ is the curvature. Thanks to the thorough study of the differentially ﬂat car model [31], we choose the ﬂat output as σ := (σx, σy)T with a physical meaning th..."
+          },
+          {
+            "source": "Han2024_overview",
+            "score": 41.126,
+            "bm25": 45.465,
+            "sem_sim": 0.447,
+            "coverage": 0.195,
+            "match_tag": "主问重排",
+            "excerpt": "[Han et al., IEEE T-ITS 2024, DOI: 10.1109/TITS.2023.3315320 | 论文总览]\nTitle: An Efficient Spatial-Temporal Trajectory Planner for Autonomous Vehicles in Unstructured Environments (Zhejiang University, Fei Gao et al.; GitHub: Dftpav).\nProblem & Solution: Addresses real-time spatial..."
+          },
+          {
+            "source": "Han2024_p3_7",
+            "score": 13.192,
+            "bm25": 10.197,
+            "sem_sim": 0.413,
+            "coverage": 0.049,
+            "match_tag": "主问重排",
+            "excerpt": "for each node to be expanded, we try using Reed Shepp Curve [30] to shoot the end state for the earlier termination of the search process. For complex driving tasks such as autonomous parking, the front-end output often contain both forward and back vehicle movements. By reasonab..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "P03",
+      "mode": "world_model",
+      "question": "SEM2 在十字路口评测中为何省略了 SAC 算法？SEM2 与 DreamerV2 的撞车比例各是多少？",
+      "ground_truth": "因 SAC 性能较差只能沿直线行驶；SEM2 碰撞率为 3.3±1.7%，DreamerV2 为 29.0±5.7%。",
+      "rag": {
+        "reply": "在十字路口（选定路段）评测中省略 SAC，是因为其表现较差，只能沿直线行驶 [Gao2024_p9_3]。\n\n依据表 II（选定十字路口驾驶性能）：SEM2 碰撞率为 3.3 ± 1.7%，DreamerV2 碰撞率为 29.0 ± 5.7%（两者成功率分别为 96.7 ± 1.7% 与 71.0 ± 5.7%，平均行驶距离 70.8 ± 0.3m 与 55.5 ± 2.7m）[Gao2024_p9_TableII_Structured]。",
+        "latency_ms": 1931,
+        "usage": {
+          "prompt_tokens": 1371,
+          "completion_tokens": 210,
+          "total_tokens": 1581
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 61.308,
+        "rag_sources": [
+          "Gao2024_p9_3(63.24)",
+          "Gao2024_p9_TableII_Structured(44.023)",
+          "Gao2024_p9_1(53.097)",
+          "Gao2024_p9_2(39.453)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Gao2024_p9_3",
+            "score": 63.24,
+            "bm25": 59.874,
+            "sem_sim": 0.744,
+            "coverage": 0.462,
+            "match_tag": "子问1首推",
+            "excerpt": "sections: In this setting, the ego vehicle is initiated at selected positions and travels along selected roads to reach the destination. The SAC is not tested in this setting due to its poor performance only being able to travel along a straight line. We tested the performance of..."
+          },
+          {
+            "source": "Gao2024_p9_TableII_Structured",
+            "score": 44.023,
+            "bm25": 38.484,
+            "sem_sim": 0.682,
+            "coverage": 0.467,
+            "match_tag": "子问2首推",
+            "excerpt": "[Gao2024_p9_TableII_Structured | TABLE II: DRIVING PERFORMANCE IN THE SELECTED INTERSECTION]\n| Algorithm | Success rate | Collision rate | Outlane rate | Incomplete rate | Average driving distance |\n| --- | --- | --- | --- | --- | --- |\n| DreamerV2 | 71.0 ± 5.7% | 29.0 ± 5.7% | 0..."
+          },
+          {
+            "source": "Gao2024_p9_1",
+            "score": 53.097,
+            "bm25": 53.659,
+            "sem_sim": 0.644,
+            "coverage": 0.289,
+            "match_tag": "主问重排",
+            "excerpt": "9 TABLE I DRIVING PERFORMANCE IN RANDOM ROAD SECTIONS Algorithm Success rate Collision rate Outlane rate Incomplete rate Average driving distance SAC 18.0 ± 1.0% 8.0 ± 1.0% 33.0 ± 3.0% 41.0 ± 3.0% 55.5 ± 4.2m DreamerV2 51.0 ± 2.9% 29.0 ± 5.9% 19.3 ± 3.9% 0.7 ± 0.5% 209.1 ± 10.5m ..."
+          },
+          {
+            "source": "Gao2024_p9_2",
+            "score": 39.453,
+            "bm25": 34.711,
+            "sem_sim": 0.766,
+            "coverage": 0.158,
+            "match_tag": "主问重排",
+            "excerpt": "rate Outlane rate Incomplete rate Average driving distance DreamerV2 71.0 ± 5.7% 29.0 ± 5.7% 0.0 ± 0.0% 0.0 ± 0.0% 55.5 ± 2.7m SEM2 w/o multi-source 90.3 ± 4.1% 9.7 ± 4.1% 0.0 ± 0.0% 0.0 ± 0.0% 67.8 ± 1.6m SEM2 96.7 ± 1.7% 3.3 ± 1.7% 0.0 ± 0.0% 0.0 ± 0.0% 70.8 ± 0.3m positions wi..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "P04",
+      "mode": "world_model",
+      "question": "SEM2 模型过滤背景干扰后重建的俯视图掩码，包含哪四项关键驾驶要素？",
+      "ground_truth": "Maps、Routing、Surrounding Objects/Vehicles、Ego State 四类要素。",
+      "rag": {
+        "reply": "SEM2 中，语义掩码过滤器重建的俯视图语义掩码包含四项关键驾驶要素：Maps（地图，表示道路特征）、Routing（路径规划、目标路径）、Surrounding Objects（周围车辆或物体的状态）以及 Ego State（自车状态）[Gao2024_p4_4][Gao2024_overview]。该掩码由 MLP 语义过滤器以 RSSM 隐状态为输入，经重建监督学习得到，用于隔离驾驶相关特征并支持想象推演[Mao2024_overview]。",
+        "latency_ms": 1718,
+        "usage": {
+          "prompt_tokens": 920,
+          "completion_tokens": 200,
+          "total_tokens": 1120
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 59.685,
+        "rag_sources": [
+          "Gao2024_p4_4(59.685)",
+          "Gao2024_overview(49.975)",
+          "Gao2024_p2_2(28.625)",
+          "Gao2024_p4_3(25.791)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Gao2024_p4_4",
+            "score": 59.685,
+            "bm25": 56.341,
+            "sem_sim": 0.796,
+            "coverage": 0.359,
+            "match_tag": "主问重排",
+            "excerpt": "stochastic states. The working process of the semantic mask filter is shown in Fig 3. The semantic mask, as shown in the lower right of Fig. 2, contains comprehensive driving-relevant information in a bird-view that can be understood by humans, which includes the maps that repres..."
+          },
+          {
+            "source": "Gao2024_overview",
+            "score": 49.975,
+            "bm25": 47.283,
+            "sem_sim": 0.702,
+            "coverage": 0.333,
+            "match_tag": "主问重排",
+            "excerpt": "[Gao et al., IEEE T-ITS 2024, DOI: 10.1109/TITS.2024.3400227 | 论文总览]\nTitle: Enhance Sample Efficiency and Robustness of End-to-End Urban Autonomous Driving via Semantic Masked World Model (Tsinghua University, Shengbo Eben Li et al.; Model: SEM2).\nProblem & Solution: Previous lat..."
+          },
+          {
+            "source": "Gao2024_p2_2",
+            "score": 28.625,
+            "bm25": 28.04,
+            "sem_sim": 0.487,
+            "coverage": 0.179,
+            "match_tag": "主问重排",
+            "excerpt": "allows the agent to concentrate solely on task-related information via a latent feature filter learned by reconstructing the semantic mask. The semantic mask provides driving-relevant information consisting of the road map, the target path, and surrounding objects in a bird-view ..."
+          },
+          {
+            "source": "Gao2024_p4_3",
+            "score": 25.791,
+            "bm25": 21.55,
+            "sem_sim": 0.597,
+            "coverage": 0.128,
+            "match_tag": "主问重排",
+            "excerpt": "extracts the drivingrelevant features as output to generate the semantic mask and all driving-relevant variables, such as reward and action. To ensure that the driving-relevant features are consistent with the original feature form, we use the fully connected (FC) head and the ca..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "P05",
+      "mode": "planning",
+      "question": "Han 论文在低障碍物密度且短距离仿真条件下，提出算法与 TEB 的冲击度（加加速度）峰值分别是多少？",
+      "ground_truth": "Proposed 为 16.61 m/s^3，TEB 为 380.52 m/s^3。",
+      "rag": {
+        "reply": "检索片段中只给出了平均加加速度（jerk 均值，M.JK），没有报告“冲击度（加加速度）峰值”，因此无法确认峰值数据。在低复杂度（6~10 个障碍物）、小尺度（30m~60m）条件下，平均加加速度 M.JK 为：Proposed 16.61 m/s³，TEB 380.52 m/s³。缺失的是峰值统计口径。[Han2024_p12_TableI_Structured][Han2024_p10_9]",
+        "latency_ms": 3197,
+        "usage": {
+          "prompt_tokens": 2004,
+          "completion_tokens": 321,
+          "total_tokens": 2325
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 75.574,
+        "rag_sources": [
+          "Han2024_p12_1(75.574)",
+          "Han2024_p12_TableI_Structured(38.352)",
+          "Han2024_p10_9(37.846)",
+          "Han2024_p10_8(30.752)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_p12_1",
+            "score": 75.574,
+            "bm25": 78.498,
+            "sem_sim": 0.846,
+            "coverage": 0.228,
+            "match_tag": "主问重排",
+            "excerpt": "12 TABLE I: Comparison of Dynamic Statistics in Different Cases Environments Problem Scale Small-Scale (30m ∼60m) Medium-Scale (60m ∼120m) Large-Scale (120m ∼180m) Method M.A M.JK M.TE M.A M.JK M.TE M.A M.JK M.TE (m/s2) (m/s3) (m) (m/s2) (m/s3) (m) (m/s2) (m/s3) (m) Low-Complexit..."
+          },
+          {
+            "source": "Han2024_p12_TableI_Structured",
+            "score": 38.352,
+            "bm25": 36.389,
+            "sem_sim": 0.674,
+            "coverage": 0.123,
+            "match_tag": "主问重排",
+            "excerpt": "[Han2024_p12_TableI_Structured | TABLE I: Comparison of Dynamic Statistics in Different Cases]\n| Environment | Method | Small_M.A(m/s2) | Small_M.JK(m/s3) | Small_M.TE(m) | Med_M.A(m/s2) | Med_M.JK(m/s3) | Med_M.TE(m) | Large_M.A(m/s2) | Large_M.JK(m/s3) | Large_M.TE(m) |\n| --- |..."
+          },
+          {
+            "source": "Han2024_p10_9",
+            "score": 37.846,
+            "bm25": 37.952,
+            "sem_sim": 0.607,
+            "coverage": 0.105,
+            "match_tag": "主问重排",
+            "excerpt": "of planned trajectories including the mean of acceleration (abbreviated as M.A), jerk (M.JK) and tracking error (M.TE), as shown in Teb. I. The table show that our planner has the lowest control effort and the best human comfort in all cases. Additionally, the parametric form of ..."
+          },
+          {
+            "source": "Han2024_p10_8",
+            "score": 30.752,
+            "bm25": 29.865,
+            "sem_sim": 0.552,
+            "coverage": 0.105,
+            "match_tag": "主问重排",
+            "excerpt": "ending states, and the average planning time under each test case is visualized in Fig. 8 to evaluate the real-time performance of planners. The histogram shows that our planner has an order-of-magnitude efﬁciency advantage over other algorithms, especially for large-scale trajec..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "P06",
+      "mode": "world_model",
+      "question": "SEM2 鲁棒性消融测试了哪两种未见恶劣光照降水和图像噪点条件？概率隐变量对比了哪两类表达方式？",
+      "ground_truth": "wet sunset、hard rain noon 与椒盐噪声（0.1）；概率隐变量对比了 32 维高斯分布与 32 维 one-hot 分类分布。",
+      "rag": {
+        "reply": "消融测试以 Clear Noon（无椒盐噪声的训练环境）为基线，在两种未见恶劣条件下加入椒盐噪声（输入置换）分别评测：Hard Rain Noon 与 Wet Sunset。[Gao2024_p10_3][Gao2024_p10_TableIII_Structured]\n\n概率隐变量（随机状态）对比了两种表达：Gaussian（32 个高斯分布生成的连续表达）与 One-hot（32 个 one-hot 类别分布生成的离散表达）；结果显示 one-hot 更利于优化、样本效率更高。[Gao2024_p10_6]",
+        "latency_ms": 2968,
+        "usage": {
+          "prompt_tokens": 1222,
+          "completion_tokens": 267,
+          "total_tokens": 1489
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 79.585,
+        "rag_sources": [
+          "Gao2024_p10_TableIII_Structured(84.216)",
+          "Gao2024_p10_6(34.123)",
+          "Gao2024_p10_1(77.523)",
+          "Gao2024_p10_3(74.863)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Gao2024_p10_TableIII_Structured",
+            "score": 84.216,
+            "bm25": 88.178,
+            "sem_sim": 0.742,
+            "coverage": 0.359,
+            "match_tag": "子问1首推",
+            "excerpt": "[Gao2024_p10_TableIII_Structured | TABLE III: THE AVERAGE RETURNS UNDER DIFFERENT WEATHER CONDITIONS WITH SALT-PEPPER NOISE]\n| Algorithm | Clear Noon | Hard Rain Noon | Wet Sunset |\n| --- | --- | --- | --- |\n| SAC | 534.9 ± 122.3 | 436.8 ± 95.1(−18.3%) | 461.1 ± 105.5(−13.8%) |\n|..."
+          },
+          {
+            "source": "Gao2024_p10_6",
+            "score": 34.123,
+            "bm25": 36.001,
+            "sem_sim": 0.464,
+            "coverage": 0.179,
+            "match_tag": "子问2首推",
+            "excerpt": "without multi-source training revealed the critical role played by the semantic filter in leveraging high-dimensional semantic information. We also conducted experiments on the representation forms of stochastic states. In the labels of Fig. 11, Gaussian denotes continuous repres..."
+          },
+          {
+            "source": "Gao2024_p10_1",
+            "score": 77.523,
+            "bm25": 83.708,
+            "sem_sim": 0.73,
+            "coverage": 0.246,
+            "match_tag": "主问重排",
+            "excerpt": "10 (a) Clear noon (b) Hard rain noon (c) Wet sunset Fig. 10. We conducted a series of tests under varying weather conditions, incorporating salt-pepper noise as input permutation. The first column is screenshots of the CARLA simulation, while the second column displays the camera..."
+          },
+          {
+            "source": "Gao2024_p10_3",
+            "score": 74.863,
+            "bm25": 80.579,
+            "sem_sim": 0.719,
+            "coverage": 0.246,
+            "match_tag": "主问重排",
+            "excerpt": "we have normalized it to [0,1] and represented it as a 64×32 heatmap. The probability of stochastic state is represented as a 32×32 heatmap. TABLE III THE AVERAGE RETURNS UNDER DIFFERENT WEATHER CONDITIONS WITH SALT-PEPPER NOISE (CLEAR NOON IS THE TRAINING ENVIRONMENT WITHOUT SAL..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "P07",
+      "mode": "planning",
+      "question": "Han 论文实车部署时用的计算芯片与系统平台是什么？有没有装高精度激光雷达？",
+      "ground_truth": "TI TDA4 芯片与 QNX 操作系统；未使用高精度激光雷达。",
+      "rag": {
+        "reply": "Han 论文实车部署时，所有模块都用 C++ 实现，并部署在 TI TDA4 芯片上；该芯片为 64-bit Dual Arm Cortex-A72 @2000MHz，系统配置为 QNX。实车实验没有使用高精度激光雷达（high precision LIDAR），也没有使用精确外部定位系统。平台传感器包括一个双目相机、四个鱼眼相机和十二个超声波传感器 [Han2024_p12_3][Han2024_p11_6]。",
+        "latency_ms": 2522,
+        "usage": {
+          "prompt_tokens": 1090,
+          "completion_tokens": 233,
+          "total_tokens": 1323
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 83.166,
+        "rag_sources": [
+          "Han2024_p12_3(60.488)",
+          "Han2024_p2_5(3.037)",
+          "Han2024_p11_5(37.198)",
+          "Han2024_p11_6(36.695)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_p12_3",
+            "score": 60.488,
+            "bm25": 61.46,
+            "sem_sim": 0.688,
+            "coverage": 0.306,
+            "match_tag": "子问1首推",
+            "excerpt": "0.127 7.97 19.49 0.120 6.97 17.56 0.126 OBTPAP 36.54 128.29 0.230 43.90 157.32 0.247 57.03 193.75 0.251 DL-IAPS+PJSO 12.25 94.43 0.210 16.24 155.38 0.259 13.92 134.74 0.268 H-OBCA 8.09 23.58 0.195 8.17 25.77 0.230 7.05 21.49 0.248 TEB 19.67 493.70 0.352 23.42 607.32 0.416 19.89 5..."
+          },
+          {
+            "source": "Han2024_p2_5",
+            "score": 3.037,
+            "bm25": 4.218,
+            "sem_sim": 0.206,
+            "coverage": 0.067,
+            "match_tag": "子问2首推",
+            "excerpt": "method. Additionally, we validate our planner on a real platform with fully autonomous onboard computing and no external positioning. The main contributions of this paper can be summarized as follows: • We present a continuously differentiable spatial-temporal planning formulatio..."
+          },
+          {
+            "source": "Han2024_p11_5",
+            "score": 37.198,
+            "bm25": 37.978,
+            "sem_sim": 0.559,
+            "coverage": 0.137,
+            "match_tag": "主问重排",
+            "excerpt": "modeling of objects, the ego vehicle has the ability to fully utilize the safe space to get through narrow areas, as the close-up shows. The trajectory length of the ego vehicle is 260m, while the computation time is only 0.18s, which demonstrates the efﬁciency of our planner in ..."
+          },
+          {
+            "source": "Han2024_p11_6",
+            "score": 36.695,
+            "bm25": 36.928,
+            "sem_sim": 0.562,
+            "coverage": 0.157,
+            "match_tag": "主问重排",
+            "excerpt": "of our planner on a real physical platform. The experimental site is a dense 40m×20m outdoor unstructured parking lot, as shown in Fig. 9. The moving robot is required to start from an initial state, go around obstacles, and eventually reverse into a parking space at a human-deﬁn..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "id": "P08",
+      "mode": "planning",
+      "question": "Han 等人实车试验记录里的平均前行车速和最大前行车速分别是多少？",
+      "ground_truth": "平均前行速度为 1.53 m/s，最大前行速度为 1.95 m/s。",
+      "rag": {
+        "reply": "根据 TABLE II 的实车动态统计，前行速度（Forward.Vel.）中平均值为 1.53 m/s，最大值为 1.95 m/s，标准差 0.52 m/s。[Han2024_p12_TableII_Structured][Han2024_p12_4]",
+        "latency_ms": 1266,
+        "usage": {
+          "prompt_tokens": 1048,
+          "completion_tokens": 104,
+          "total_tokens": 1152
+        },
+        "retries": 0,
+        "rag_gated": false,
+        "top_score": 48.395,
+        "rag_sources": [
+          "Han2024_p12_4(48.395)",
+          "Han2024_p12_TableII_Structured(48.319)",
+          "Han2024_p11_5(37.125)",
+          "Han2024_p11_6(36.598)"
+        ],
+        "rag_hits": [
+          {
+            "source": "Han2024_p12_4",
+            "score": 48.395,
+            "bm25": 46.157,
+            "sem_sim": 0.747,
+            "coverage": 0.214,
+            "match_tag": "主问重排",
+            "excerpt": "3 conﬁgured with QNX 3https://www.ti.com/product/TDA4VM TABLE II: Dynamic Statistics in Real-World Experiments Statistics Mean Max STD. Forward.Vel. (m/s) 1.53 1.95 0.52 Backward.Vel. (m/s) 0.45 0.50 0.10 Forward.Jerk. (m/s3) 0.25 6.95 0.50 Backward.Jerk (m/s3) 0.18 7.07 0.55 Ope..."
+          },
+          {
+            "source": "Han2024_p12_TableII_Structured",
+            "score": 48.319,
+            "bm25": 47.328,
+            "sem_sim": 0.749,
+            "coverage": 0.143,
+            "match_tag": "主问重排",
+            "excerpt": "[Han2024_p12_TableII_Structured | TABLE II: Dynamic Statistics in Real-World Experiments]\n| Statistics | Mean | Max | STD. |\n| --- | --- | --- | --- |\n| Forward.Vel. (m/s) | 1.53 | 1.95 | 0.52 |\n| Backward.Vel. (m/s) | 0.45 | 0.50 | 0.10 |\n| Forward.Jerk. (m/s3) | 0.25 | 6.95 | 0..."
+          },
+          {
+            "source": "Han2024_p11_5",
+            "score": 37.125,
+            "bm25": 37.978,
+            "sem_sim": 0.54,
+            "coverage": 0.167,
+            "match_tag": "主问重排",
+            "excerpt": "modeling of objects, the ego vehicle has the ability to fully utilize the safe space to get through narrow areas, as the close-up shows. The trajectory length of the ego vehicle is 260m, while the computation time is only 0.18s, which demonstrates the efﬁciency of our planner in ..."
+          },
+          {
+            "source": "Han2024_p11_6",
+            "score": 36.598,
+            "bm25": 36.928,
+            "sem_sim": 0.54,
+            "coverage": 0.19,
+            "match_tag": "主问重排",
+            "excerpt": "of our planner on a real physical platform. The experimental site is a dense 40m×20m outdoor unstructured parking lot, as shown in Fig. 9. The moving robot is required to start from an initial state, go around obstacles, and eventually reverse into a parking space at a human-deﬁn..."
+          }
+        ],
+        "model": "deepseek-flash"
+      }
+    }
+  ]
+}

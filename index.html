@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>路途与推演 · 自动驾驶问答原型 (v0.1)</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --surface-muted: #f0eee8;
+      --text: #22272e;
+      --text-muted: #5c6470;
+      --border: #dcd8ce;
+      --accent: #2d5a63;
+      --accent-hover: #23474e;
+      --user-bg: #e7eff0;
+      --danger: #9b3b3b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+
+    .page {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 22px 18px 30px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 { margin: 0; font-size: 1.32rem; font-weight: 600; }
+    header p { margin: 2px 0 0; font-size: 0.88rem; color: var(--text-muted); }
+
+    .badge {
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--user-bg);
+      border: 1px solid #c7d9dc;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    details.settings {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    details.settings summary { cursor: pointer; font-size: 0.9rem; font-weight: 500; }
+
+    .settings-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px 12px;
+      align-items: end;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.8rem; color: var(--text-muted); }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      background: #fcfcfa;
+      color: var(--text);
+    }
+
+    .strategy-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .strategy-label { font-size: 0.82rem; color: var(--text-muted); margin-right: 2px; }
+
+    .strategy-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .strategy-btn {
+      border: 1px solid var(--border);
+      background: #fcfcfa;
+      color: var(--text);
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .strategy-btn:hover { border-color: var(--accent); background: var(--surface-muted); }
+
+    .strategy-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .field input:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .samples-label { font-size: 0.82rem; color: var(--text-muted); }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 5px 12px;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+
+    .chip:hover { background: var(--surface-muted); border-color: var(--accent); }
+
+    .chat-box {
+      flex: 1;
+      min-height: 360px;
+      max-height: 58vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .empty-hint {
+      margin: auto;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      max-width: 560px;
+    }
+
+    .msg { display: flex; flex-direction: column; gap: 4px; max-width: 88%; }
+    .msg.user { align-self: flex-end; align-items: flex-end; }
+    .msg.assistant { align-self: flex-start; align-items: flex-start; }
+
+    .bubble {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg.user .bubble { background: var(--user-bg); border: 1px solid #c9dbde; }
+    .msg.assistant .bubble { background: #faf9f6; border: 1px solid var(--border); }
+    .msg.error .bubble { background: #fdf4f4; border-color: #e4c0c0; color: var(--danger); }
+
+    .meta { font-size: 0.76rem; color: var(--text-muted); padding: 0 2px; }
+
+    details.evidence {
+      background: #f5f4ef;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      color: var(--text);
+      max-width: 100%;
+    }
+
+    details.evidence summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .ev-item {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      color: var(--text-muted);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .ev-item strong { color: var(--text); }
+
+    .composer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .composer textarea {
+      width: 100%;
+      min-height: 64px;
+      resize: vertical;
+      border: none;
+      font-family: inherit;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--text);
+      background: transparent;
+    }
+
+    .composer-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .tip { font-size: 0.78rem; color: var(--text-muted); }
+    .btn-group { display: flex; gap: 8px; }
+
+    button.btn {
+      padding: 7px 15px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    button.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    button.btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
+    button.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <h1>路途与推演 · 自动驾驶问答原型 (v0.1)</h1>
+        <p id="subInfo">全英文 PDF 句界切分 + 结构化建表 + BM25/LSA 混合检索与会话导出</p>
+      </div>
+      <span class="badge" id="statusBadge">SSE 流式 + 混合结构化 RAG</span>
+    </header>
+
+    <details class="settings" open>
+      <summary>对话方向、RAG 门控阈值与云端 API 设置（优先读取环境变量 LLM_API_KEY）</summary>
+      <div class="settings-grid">
+        <div class="field">
+          <label for="modeSelect">问答方向</label>
+          <select id="modeSelect">
+            <option value="general">综合问答（规划 + 世界模型）</option>
+            <option value="planning">路径规划与轨迹优化</option>
+            <option value="world_model">自动驾驶世界模型</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="apiBase">API Base URL</label>
+          <input id="apiBase" type="text" value="https://api.deepseek.com/v1" placeholder="https://api.deepseek.com/v1" />
+        </div>
+        <div class="field">
+          <label for="modelName">Model (DeepSeek-V4.1-Flash)</label>
+          <input id="modelName" type="text" value="deepseek-flash" placeholder="deepseek-flash" />
+        </div>
+        <div class="field">
+          <label for="apiKey">API Key</label>
+          <input id="apiKey" type="password" placeholder="优先读取后端环境变量 LLM_API_KEY" />
+        </div>
+        <div class="field">
+          <label for="tempRange">Temperature：<span id="tempVal">0.2</span></label>
+          <input id="tempRange" type="range" min="0" max="1" step="0.1" value="0.2" />
+        </div>
+        <div class="field">
+          <label for="gateRange">RAG 门控阈值：<span id="gateVal">4.5</span></label>
+          <input id="gateRange" type="range" min="0" max="18" step="0.5" value="4.5" />
+        </div>
+      </div>
+      <div class="strategy-box">
+        <span class="strategy-label">回答模式：</span>
+        <div class="strategy-bar" id="strategyBar" role="radiogroup" aria-label="回答模式">
+          <button class="strategy-btn" type="button" data-strategy="baseline">直接问大模型（无 RAG）</button>
+          <button class="strategy-btn" type="button" data-strategy="rag_strict">加门控 RAG 问大模型（库外拒答）</button>
+          <button class="strategy-btn active" type="button" data-strategy="rag_fallback">RAG 优先 + 库外自动问大模型</button>
+        </div>
+      </div>
+    </details>
+
+    <div class="samples">
+      <span class="samples-label">试试问：</span>
+      <button class="chip" type="button">[库内] Han 等 (2024) 实车规划时车身外扩了多少米？前进倒车速度上限各是多少？</button>
+      <button class="chip" type="button">[库内] 在 Gao 等 (2024) 表 II（Table II）选定交叉路口测试中，为什么没有测试 SAC 基线？SEM2 和 DreamerV2 的碰撞率各是多少？</button>
+      <button class="chip" type="button">[库外] UniAD 在 nuScenes 验证集上 1s、2s、3s 的规划 L2 误差和平均碰撞率是多少？</button>
+    </div>
+
+    <main class="chat-box" id="chatBox">
+      <div class="empty-hint" id="emptyHint">
+        已升级为全英文 PDF 切分 + 二阶段重排 RAG。回答下方可展开查看检索到的英文论文原文片段与匹配分数；可随时拖动“RAG 门控阈值”观察准确率与拒答率的边界变化。
+      </div>
+    </main>
+
+    <section class="composer">
+      <textarea id="questionInput" placeholder="输入路径规划、世界模型问题，或库外陷阱问题…"></textarea>
+      <div class="composer-actions">
+        <span class="tip">Enter 发送，Shift + Enter 换行</span>
+        <div class="btn-group">
+          <button class="btn" id="exportMdBtn" type="button">导出 Markdown</button>
+          <button class="btn" id="exportJsonBtn" type="button">导出 JSON</button>
+          <button class="btn" id="clearBtn" type="button">清空对话</button>
+          <button class="btn primary" id="sendBtn" type="button">流式提问</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chatBox");
+    const emptyHint = document.getElementById("emptyHint");
+    const questionInput = document.getElementById("questionInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const exportMdBtn = document.getElementById("exportMdBtn");
+    const exportJsonBtn = document.getElementById("exportJsonBtn");
+    const modeSelect = document.getElementById("modeSelect");
+    const apiBaseInput = document.getElementById("apiBase");
+    const modelNameInput = document.getElementById("modelName");
+    const apiKeyInput = document.getElementById("apiKey");
+    const tempRange = document.getElementById("tempRange");
+    const tempVal = document.getElementById("tempVal");
+    const gateRange = document.getElementById("gateRange");
+    const gateVal = document.getElementById("gateVal");
+    const statusBadge = document.getElementById("statusBadge");
+    const subInfo = document.getElementById("subInfo");
+    const strategyBtns = document.querySelectorAll(".strategy-btn");
+
+    const STRATEGY_BADGES = {
+      baseline: "直接问大模型（无 RAG）",
+      rag_strict: "加门控 RAG（库外拒答）",
+      rag_fallback: "RAG 优先 + 库外自动问大模型",
+    };
+
+    let currentStrategy = "rag_fallback";
+    let history = [];
+    let sessionRecords = [];
+    let isSending = false;
+
+    function setStrategy(strategy) {
+      currentStrategy = strategy;
+      strategyBtns.forEach((b) => {
+        b.classList.toggle("active", b.dataset.strategy === strategy);
+      });
+      gateRange.disabled = strategy === "baseline";
+      statusBadge.textContent = STRATEGY_BADGES[strategy] || "SSE 流式 + 二阶段论文 RAG";
+    }
+
+    strategyBtns.forEach((btn) => {
+      btn.addEventListener("click", () => setStrategy(btn.dataset.strategy));
+    });
+    setStrategy("rag_fallback");
+
+    if (window.location.protocol === "file:") {
+      emptyHint.innerHTML = "";
+      const warn = document.createElement("strong");
+      warn.style.color = "#9b3b3b";
+      warn.textContent = "检测到你是直接双击打开的 index.html（file://），此时本地后台服务未运行，提问会报 Failed to fetch。请双击同目录下的「启动问答原型_v0.1.bat」并保持黑色终端窗口开启，在自动打开的 http://127.0.0.1:8000 页面中使用。";
+      emptyHint.appendChild(warn);
+    } else {
+      fetch("/api/health")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((info) => {
+          if (!info || info.status !== "ok") return;
+          const lsaTxt = info.has_lsa ? "BM25+LSA" : "BM25";
+          const keyTxt = info.has_env_key ? "已检测到环境变量 Key" : "待填写网页 API Key";
+          subInfo.textContent = `服务就绪 (${info.version}) · ${info.chunks} 切片 / ${info.structured_tables} 结构表 / ${lsaTxt} · ${keyTxt}`;
+        })
+        .catch(() => {});
+    }
+
+    tempRange.addEventListener("input", () => { tempVal.textContent = tempRange.value; });
+    gateRange.addEventListener("input", () => { gateVal.textContent = gateRange.value; });
+
+    document.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        questionInput.value = btn.textContent.replace(/^\[(库内|库外)\]\s*/, "").trim();
+        sendMessage();
+      });
+    });
+
+    clearBtn.addEventListener("click", () => {
+      history = [];
+      sessionRecords = [];
+      chatBox.innerHTML = "";
+      chatBox.appendChild(emptyHint);
+      emptyHint.style.display = "block";
+    });
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    exportJsonBtn.addEventListener("click", () => {
+      if (!sessionRecords.length) {
+        alert("当前暂无可导出的问答记录。");
+        return;
+      }
+      const payload = {
+        exported_at: new Date().toISOString(),
+        strategy: currentStrategy,
+        mode: modeSelect.value,
+        model: modelNameInput.value.trim(),
+        gate_threshold: parseFloat(gateRange.value),
+        records: sessionRecords,
+      };
+      const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
+      triggerDownload(`路途与推演_问答记录_${stamp}.json`, JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+    });
+
+    exportMdBtn.addEventListener("click", () => {
+      if (!sessionRecords.length) {
+        alert("当前暂无可导出的问答记录。");
+        return;
+      }
+      const lines = [
+        "# 路途与推演 · 自动驾驶问答原型会话记录",
+        "",
+        `- 导出时间：${new Date().toLocaleString("zh-CN")}`,
+        `- 模型：${modelNameInput.value.trim()}`,
+        `- 当前门控阈值：${gateRange.value}`,
+        "",
+      ];
+      sessionRecords.forEach((rec, idx) => {
+        lines.push(`## 第 ${idx + 1} 轮`);
+        lines.push(`- **时间**：${rec.timestamp}`);
+        lines.push(`- **策略**：${rec.strategy_label}（方向：${rec.mode}，门控：${rec.gate_threshold}）`);
+        lines.push(`- **问题**：${rec.question}`);
+        lines.push("");
+        lines.push("**回答：**");
+        lines.push(rec.reply);
+        lines.push("");
+        lines.push(`- **性能统计**：首字 ${rec.ttft_ms} ms，总耗时 ${rec.latency_ms} ms，重试 ${rec.retries} 次，Tokens ${rec.total_tokens}`);
+        if (rec.hits && rec.hits.length && !rec.rag_gated) {
+          lines.push("- **检索依据：**");
+          rec.hits.forEach((h) => {
+            lines.push(`  - \`${h.source}\`（综合 ${h.score} / BM25 ${h.bm25} / 语义 ${h.sem_sim} / ${h.match_tag}）：${h.excerpt.replace(/\n/g, " ")}`);
+          });
+        }
+        lines.push("");
+      });
+      const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
+      triggerDownload(`路途与推演_问答记录_${stamp}.md`, lines.join("\n"), "text/markdown;charset=utf-8");
+    });
+
+    sendBtn.addEventListener("click", sendMessage);
+    questionInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    function createMsgNodes(role, text, isError = false) {
+      if (emptyHint.parentNode === chatBox) emptyHint.style.display = "none";
+      const wrapper = document.createElement("div");
+      wrapper.className = `msg ${role}${isError ? " error" : ""}`;
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      wrapper.appendChild(bubble);
+      wrapper.appendChild(meta);
+      chatBox.appendChild(wrapper);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return { wrapper, bubble, meta };
+    }
+
+    function appendEvidencePanel(wrapper, hits, topScore, gated, fallbackTriggered) {
+      if (!hits || !hits.length || gated) return;
+      const details = document.createElement("details");
+      details.className = "evidence";
+      details.open = !fallbackTriggered;
+      const summary = document.createElement("summary");
+      summary.textContent = `查看检索到的原文依据（Top-${hits.length}，最高分 ${topScore}）`;
+      details.appendChild(summary);
+
+      hits.forEach((h) => {
+        const div = document.createElement("div");
+        div.className = "ev-item";
+        const head = document.createElement("strong");
+        const covPct = typeof h.coverage === "number" ? `${(h.coverage * 100).toFixed(1)}%` : "-";
+        const bm25Txt = typeof h.bm25 === "number" ? h.bm25 : "-";
+        const semTxt = typeof h.sem_sim === "number" ? h.sem_sim.toFixed(2) : "-";
+        const tagTxt = h.match_tag ? ` · ${h.match_tag}` : "";
+        head.textContent = `[${h.source} | 综合 ${h.score} · BM25 ${bm25Txt} · 语义 ${semTxt} · 覆盖 ${covPct}${tagTxt}] `;
+        div.appendChild(head);
+        div.appendChild(document.createTextNode(h.excerpt));
+        details.appendChild(div);
+      });
+
+      wrapper.appendChild(details);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const content = questionInput.value.trim();
+      if (!content || isSending) return;
+
+      isSending = true;
+      sendBtn.disabled = true;
+      questionInput.value = "";
+
+      history.push({ role: "user", content });
+      createMsgNodes("user", content);
+
+      const { wrapper, bubble, meta } = createMsgNodes("assistant", "");
+      let fullReply = "";
+      let lastDoneEv = null;
+
+      try {
+        const resp = await fetch("/api/chat/stream", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            messages: history,
+            mode: modeSelect.value,
+            api_base: apiBaseInput.value.trim(),
+            api_key: apiKeyInput.value.trim(),
+            model: modelNameInput.value.trim(),
+            temperature: parseFloat(tempRange.value),
+            use_rag: currentStrategy !== "baseline",
+            gate_threshold: parseFloat(gateRange.value),
+            fallback_to_llm: currentStrategy === "rag_fallback",
+          }),
+        });
+
+        if (!resp.ok || !resp.body) {
+          throw new Error(`HTTP ${resp.status}`);
+        }
+
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let buffer = "";
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n");
+          buffer = lines.pop() || "";
+
+          for (const rawLine of lines) {
+            const line = rawLine.trim();
+            if (!line.startsWith("data:")) continue;
+            const ev = JSON.parse(line.slice(5).trim());
+            if (ev.type === "delta") {
+              fullReply += ev.content;
+              bubble.textContent = fullReply;
+              chatBox.scrollTop = chatBox.scrollHeight;
+            } else if (ev.type === "error") {
+              throw new Error(ev.error || "流式接口异常");
+            } else if (ev.type === "done") {
+              lastDoneEv = ev;
+              let modeTag = "直接问大模型（无 RAG）";
+              if (ev.use_rag) {
+                if (ev.rag_gated && !ev.fallback_triggered) {
+                  modeTag = `加门控 RAG 触发拒答(阈值 ${ev.gate_threshold})`;
+                } else if (ev.fallback_triggered) {
+                  modeTag = "库外回退 · 云端 DeepSeek 直接作答";
+                } else {
+                  modeTag = `加门控 RAG 命中知识库(阈值 ${ev.gate_threshold})`;
+                }
+              }
+              const parts = [
+                `首字 ${ev.ttft_ms} ms`,
+                `总耗时 ${ev.latency_ms} ms`,
+                modeTag,
+                `重试 ${ev.retries || 0} 次`,
+              ];
+              if (ev.usage && ev.usage.total_tokens) {
+                parts.push(`Tokens ${ev.usage.total_tokens}`);
+              }
+              meta.textContent = parts.join(" · ");
+              if (ev.use_rag && ev.rag_hits) {
+                appendEvidencePanel(wrapper, ev.rag_hits, ev.top_score, ev.rag_gated, ev.fallback_triggered);
+              }
+            }
+          }
+        }
+
+        history.push({ role: "assistant", content: fullReply });
+        sessionRecords.push({
+          timestamp: new Date().toLocaleString("zh-CN"),
+          question: content,
+          reply: fullReply,
+          mode: modeSelect.value,
+          strategy: currentStrategy,
+          strategy_label: STRATEGY_BADGES[currentStrategy] || currentStrategy,
+          gate_threshold: lastDoneEv ? lastDoneEv.gate_threshold : parseFloat(gateRange.value),
+          top_score: lastDoneEv ? lastDoneEv.top_score : 0,
+          rag_gated: lastDoneEv ? Boolean(lastDoneEv.rag_gated) : false,
+          ttft_ms: lastDoneEv ? lastDoneEv.ttft_ms : 0,
+          latency_ms: lastDoneEv ? lastDoneEv.latency_ms : 0,
+          retries: lastDoneEv ? (lastDoneEv.retries || 0) : 0,
+          total_tokens: lastDoneEv && lastDoneEv.usage ? (lastDoneEv.usage.total_tokens || 0) : 0,
+          hits: lastDoneEv && lastDoneEv.rag_hits ? lastDoneEv.rag_hits : [],
+        });
+      } catch (err) {
+        wrapper.classList.add("error");
+        const msg = String(err && err.message ? err.message : err);
+        if (window.location.protocol === "file:" || msg.includes("Failed to fetch")) {
+          bubble.textContent = "请求失败（Failed to fetch）：本地后台服务未连接。请确认已运行「启动问答原型_v0.1.bat」（或 python app.py）并保持终端窗口开启，然后通过 http://127.0.0.1:8000 访问本页面。";
+        } else {
+          bubble.textContent = `请求失败：${msg}`;
+        }
+        history.pop();
+      } finally {
+        isSending = false;
+        sendBtn.disabled = false;
+        questionInput.focus();
+      }
+    }
+  </script>
+</body>
+</html>

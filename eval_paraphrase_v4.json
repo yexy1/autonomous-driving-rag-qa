@@ -1,0 +1,58 @@
+[
+  {
+    "id": "P01",
+    "mode": "planning",
+    "question": "高飞团队在仿真实验里一共比较了哪几种已有规划算法？",
+    "required_keywords": ["obtpap", "dl-iaps", "h-obca", "teb"],
+    "ground_truth": "共比较了四种已有规划算法：OBTPAP、DL-IAPS+PJSO、H-OBCA 和 TEB。"
+  },
+  {
+    "id": "P02",
+    "mode": "planning",
+    "question": "Han 等人推导微分平坦特性时，把参考输出坐标定在车身的哪个具体部位？",
+    "required_keywords": ["rear", "center"],
+    "ground_truth": "定在车辆后轮中心（后轴中心）位置 (p_x, p_y)。"
+  },
+  {
+    "id": "P03",
+    "mode": "world_model",
+    "question": "SEM2 在十字路口评测中为何省略了 SAC 算法？SEM2 与 DreamerV2 的撞车比例各是多少？",
+    "required_keywords": ["straight line", "3.3", "29.0"],
+    "ground_truth": "因 SAC 性能较差只能沿直线行驶；SEM2 碰撞率为 3.3±1.7%，DreamerV2 为 29.0±5.7%。"
+  },
+  {
+    "id": "P04",
+    "mode": "world_model",
+    "question": "SEM2 模型过滤背景干扰后重建的俯视图掩码，包含哪四项关键驾驶要素？",
+    "required_keywords": ["maps", "routing", "surrounding", "ego"],
+    "ground_truth": "Maps、Routing、Surrounding Objects/Vehicles、Ego State 四类要素。"
+  },
+  {
+    "id": "P05",
+    "mode": "planning",
+    "question": "Han 论文在低障碍物密度且短距离仿真条件下，提出算法与 TEB 的平均加加速度（冲击度 M.JK）分别是多少？",
+    "required_keywords": ["16.61", "380.52"],
+    "ground_truth": "Proposed 为 16.61 m/s^3，TEB 为 380.52 m/s^3。"
+  },
+  {
+    "id": "P06",
+    "mode": "world_model",
+    "question": "SEM2 鲁棒性消融测试了哪两种未见恶劣光照降水和图像噪点条件？概率隐变量对比了哪两类表达方式？",
+    "required_keywords": ["wet sunset", "hard rain noon", "salt-pepper", "32 gaussian", "one-hot"],
+    "ground_truth": "wet sunset、hard rain noon 与椒盐噪声（0.1）；概率隐变量对比了 32 维高斯分布与 32 维 one-hot 分类分布。"
+  },
+  {
+    "id": "P07",
+    "mode": "planning",
+    "question": "Han 论文实车部署时用的计算芯片与系统平台是什么？有没有装高精度激光雷达？",
+    "required_keywords": ["tda4", "qnx", "lidar"],
+    "ground_truth": "TI TDA4 芯片与 QNX 操作系统；未使用高精度激光雷达。"
+  },
+  {
+    "id": "P08",
+    "mode": "planning",
+    "question": "Han 等人实车试验记录里的平均前行车速和最大前行车速分别是多少？",
+    "required_keywords": ["1.53", "1.95"],
+    "ground_truth": "平均前行速度为 1.53 m/s，最大前行速度为 1.95 m/s。"
+  }
+]
